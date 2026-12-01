@@ -29,10 +29,57 @@ Las condiciones sociales y económicas representan otro aspecto que puede interv
 
 La procedencia territorial y la diversidad cultural también pueden influir en las experiencias de socialización de los estudiantes. @art49 examinan las perspectivas de universitarios culturalmente diversos sobre las políticas de violencia sexual y la necesidad de enfoques preventivos sensibles a esas diferencias. En una línea complementaria, @art45 abordan la validación psicométrica de un cuestionario sobre violencia en el noviazgo en población ecuatoriana, lo que resalta la importancia de utilizar instrumentos adecuados al contexto de aplicación. Estos trabajos permiten comprender que las diferencias culturales deben considerarse tanto en el diseño de estrategias preventivas como en la interpretación de las respuestas. No obstante, la procedencia urbana o rural no debe entenderse como un indicador automático de mayor o menor tolerancia hacia la violencia, sino como una característica cuya asociación requiere evidencia empírica.
 
-En conjunto, las investigaciones revisadas muestran que la violencia basada en género ha sido estudiada desde sus manifestaciones, los factores que contribuyen a justificarla, las experiencias de victimización, las consecuencias psicológicas y las estrategias de prevención. Sin embargo, estos enfoques no son equivalentes a evaluar si las actitudes de rechazo cambian según el avance académico. Esta diferencia constituye un aspecto central para el presente trabajo, debido a que el semestre cursado representa una característica de la trayectoria universitaria, pero no mide directamente los conocimientos sobre igualdad de género, la participación en programas preventivos ni las experiencias personales de los estudiantes.
 
-En este sentido, la investigación realizada en la Universidad Nacional de Loja aporta evidencia específica mediante el análisis de las actitudes frente a la violencia basada en género y su relación con los niveles inicial, intermedio y final de formación. Los resultados descriptivos muestran que el 76,79 % de los encuestados seleccionó la categoría de mayor rechazo hacia la violencia, lo que evidencia una concentración importante de respuestas favorables a su desaprobación. Sin embargo, la prueba de chi-cuadrado presentó un valor p de 0,1352 y el coeficiente V de Cramér fue de 0,0655, por lo que no se identificó una asociación estadísticamente significativa entre el avance académico y las actitudes analizadas, y la magnitud de la relación observada fue muy débil. Estos resultados no demuestran que la educación universitaria carezca de importancia, sino que el nivel de avance académico, considerado de manera aislada, no permitió identificar diferencias estadísticamente significativas en las respuestas de la muestra.
+## Matriz comparativa de antecedentes empíricos
 
-Por tanto, la principal contribución de la literatura al presente estudio consiste en mostrar que las actitudes frente a la violencia basada en género responden a una combinación de dimensiones educativas, sociales, culturales e individuales. Los antecedentes permiten interpretar con mayor precisión la ausencia de asociación estadística encontrada, sin atribuirla automáticamente a la falta de formación o de sensibilización. Asimismo, refuerzan la necesidad de desarrollar estrategias preventivas dirigidas a estudiantes de todos los niveles académicos, considerando que la permanencia en la universidad no garantiza por sí misma una transformación de las creencias. De esta manera, la investigación contribuye a comprender las actitudes de rechazo hacia la violencia basada en género dentro de la comunidad estudiantil de la Universidad Nacional de Loja y establece una base para futuros análisis que incorporen otras variables relacionadas con las normas sociales, las experiencias personales y la formación específica en igualdad de género.
+La siguiente matriz reúne los estudios más cercanos a la pregunta de investigación, considerando la población estudiada, las dimensiones analizadas y las diferencias respecto al presente trabajo.
 
+| Estudio | Población y enfoque | Dimensión analizada | Diferencia con el presente estudio |
+|---|---|---|---|
+| @art01 | Estudiantes universitarios de Turquía. | Actitudes hacia la violencia en el noviazgo y roles de género. | Analiza dimensiones específicas de las relaciones de pareja. |
+| @art39 | Estudiantes universitarios turcos. | Actitudes hacia la violencia, autoestima y roles de género. | Incorpora factores psicológicos y sociales. |
+| @art40 | Estudiantes universitarios. | Autoestima, percepción de género y actitudes hacia la violencia en el noviazgo. | Examina características individuales diferentes del avance académico. |
+| @art19 | Estudiantes universitarios. | Actitudes hacia la violencia contra las mujeres, autoeficacia y flexibilidad cognitiva. | Considera dimensiones psicológicas que no mide nuestro indicador principal. |
+| @G_ner_2026 | Estudiantes de ciencias de la salud. | Percepción de género y aceptación de mitos sobre violencia en el noviazgo. | Considera el nivel académico, pero utiliza un instrumento diferente. |
+| @art43 | Estudiantes universitarios de Italia. | Representaciones psicosociales de la violencia basada en género. | Examina una dimensión más amplia de las percepciones estudiantiles. |
+| @art45 | Población ecuatoriana. | Validación psicométrica del cuestionario sobre violencia en el noviazgo. | Se concentra en la evaluación de un instrumento de medición. |
+| @art16 | Estudiantes LGBTQ+ de universidades ecuatorianas. | Experiencias y consecuencias de la violencia basada en género. | Analiza victimización y no directamente actitudes declaradas según el avance académico. |
 
+: Comparación de antecedentes empíricos relacionados con la investigación. {#tbl-antecedentes-empiricos}
+
+*Nota.* Elaboración propia a partir de la literatura revisada.
+
+La comparación permite identificar que las investigaciones anteriores utilizan diferentes instrumentos y dimensiones para estudiar la violencia basada en género. Algunos antecedentes consideran características académicas, mientras que otros incorporan factores psicológicos, sociales y experiencias de victimización. Estas diferencias deben tenerse en cuenta al comparar sus resultados con los obtenidos en la Universidad Nacional de Loja.
+
+## Diferenciación conceptual
+
+Para interpretar adecuadamente los antecedentes y los resultados de la presente investigación, es necesario distinguir cuatro dimensiones relacionadas con la violencia basada en género:
+
+- **Actitudes declaradas:** corresponden a las opiniones o valoraciones que una persona manifiesta frente a la violencia.
+- **Experiencias de violencia:** comprenden las situaciones de violencia que una persona ha vivido.
+- **Reconocimiento de conductas violentas:** se refiere a la capacidad de identificar determinados comportamientos como manifestaciones de violencia.
+- **Comportamientos efectivos:** corresponden a las acciones que una persona realiza ante situaciones concretas de violencia.
+
+Estas dimensiones no son equivalentes. Una persona puede expresar una actitud contraria a la violencia sin reconocer todas sus manifestaciones o sin intervenir ante una situación concreta. En la presente investigación, el indicador principal se concentra exclusivamente en la respuesta declarada ante la afirmación «La violencia basada en género es inaceptable».
+
+## Vacío de investigación
+
+Los antecedentes revisados muestran que las actitudes frente a la violencia basada en género han sido estudiadas considerando los roles de género, la autoestima, las creencias sociales y diferentes características individuales [@art01; @art19; @art39; @art40]. Asimismo, existen investigaciones que incorporan el nivel académico dentro del análisis de las percepciones estudiantiles [@G_ner_2026].
+
+Sin embargo, las diferencias entre los contextos universitarios, las poblaciones y los instrumentos de medición limitan la posibilidad de trasladar directamente estos resultados a la Universidad Nacional de Loja. Por ello, resulta pertinente examinar específicamente si las respuestas declaradas frente a la violencia basada en género presentan diferencias entre estudiantes de nivel inicial, intermedio y final de formación.
+
+El vacío que aborda la presente investigación es de carácter contextual y empírico. No se pretende afirmar que el avance académico no haya sido estudiado anteriormente, sino aportar evidencia específica sobre esta relación dentro de la población universitaria encuestada.
+
+## Contribución científica y alcance del estudio
+
+La principal contribución de la investigación consiste en examinar la asociación entre el nivel de avance académico y las respuestas declaradas frente a la afirmación de que la violencia basada en género es inaceptable, utilizando información de estudiantes de la Universidad Nacional de Loja.
+
+Los resultados descriptivos muestran una concentración de respuestas en la categoría 5. Sin embargo, su significado específico debe confirmarse mediante las etiquetas originales del cuestionario. Por tanto, esta concentración no puede interpretarse directamente como el máximo grado de rechazo hacia la violencia.
+
+Los resultados de la prueba de chi-cuadrado, presentados en el capítulo de evidencia empírica, no proporcionan evidencia estadística suficiente para rechazar la hipótesis de independencia entre el nivel académico y las respuestas analizadas. Asimismo, el coeficiente V de Cramér indica que la magnitud de la asociación observada es muy débil. Esto no demuestra que ambas variables sean independientes ni que la formación universitaria carezca de importancia.
+
+El análisis complementario de Spearman permite explorar una posible relación monotónica entre las categorías numéricas. No obstante, su interpretación es provisional hasta confirmar el orden y significado de las categorías originales del cuestionario.
+
+El alcance de los resultados se limita a los estudiantes encuestados, debido a que no se dispone de información suficiente para garantizar la representatividad de la muestra. Además, el diseño transversal no permite establecer relaciones causales ni identificar cambios individuales durante la trayectoria universitaria.
+
+Finalmente, la investigación proporciona una base para futuros estudios que incorporen instrumentos multidimensionales, experiencias personales, normas sociales y formación específica en igualdad de género. Los resultados también pueden servir como referencia inicial para orientar estrategias de sensibilización dirigidas a estudiantes de diferentes niveles académicos, sin atribuir al avance universitario efectos que no han sido demostrados.
