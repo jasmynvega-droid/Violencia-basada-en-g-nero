@@ -1,4 +1,4 @@
-# Violencia-basada-en-g-nero# Violencia basada en género
+# Violencia basada en género
 
 ## Descripción del proyecto
 
