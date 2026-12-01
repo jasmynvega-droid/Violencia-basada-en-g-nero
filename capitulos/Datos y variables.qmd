@@ -32,6 +32,16 @@ La base de datos original contiene `r formato_numero(n_registros)` registros y `
 
 La información constituye una fuente de datos de corte transversal, por lo que permite analizar las características y asociaciones observadas entre las variables, sin establecer relaciones causales ni evaluar cambios individuales a lo largo del tiempo.
 
+## Diseño de la encuesta y procedimiento de muestreo
+
+La investigación presenta un enfoque cuantitativo, con un diseño no experimental y de corte transversal, debido a que se analiza la información recopilada mediante una encuesta sin intervenir sobre las variables estudiadas. La información comprende estudiantes de diferentes facultades, carreras y niveles de avance académico de la Universidad Nacional de Loja.
+
+La base de datos fue proporcionada directamente por el docente para el desarrollo de la investigación académica. Sin embargo, no se dispone de documentación suficiente sobre el procedimiento de selección de los participantes, el marco muestral, la tasa de respuesta, el periodo de levantamiento de la información y el tipo de muestreo empleado.
+
+En cuanto a la cobertura, la investigación se limita a los estudiantes registrados en la base de datos disponible. La participación de estudiantes de diferentes facultades y carreras permite examinar la diversidad de características académicas y sociodemográficas, pero no garantiza por sí sola la representatividad de la muestra.
+
+Por esta razón, los resultados deben interpretarse dentro del grupo de estudiantes encuestados, sin generalizarlos automáticamente a toda la población estudiantil de la Universidad Nacional de Loja ni a otras instituciones de educación superior. Las características específicas del diseño muestral se encuentran pendientes de confirmación mediante la documentación original de la encuesta.
+
 ## Variables principales
 
 ```{r}
@@ -45,11 +55,11 @@ variables <- data.frame(
   `Tipo de variable` = c(
     "Dependiente",
     "Independiente",
-    "Control",
-    "Control",
-    "Control",
-    "Control",
-    "Control"
+    "Complementaria",
+    "Complementaria",
+    "Complementaria",
+    "Complementaria",
+    "Complementaria"
   ),
   Variable = c(
     "Rechazo de la VBG",
@@ -70,7 +80,7 @@ variables <- data.frame(
     "FACULTAD_4"
   ),
   Descripción = c(
-    "Percepción sobre si la violencia basada en género es inaceptable.",
+    "Grado de acuerdo declarado con la afirmación de que la violencia basada en género es inaceptable.",
     "Clasificación del estudiante en nivel inicial, intermedio o final.",
     "Edad de la persona encuestada.",
     "Sexo declarado por la persona encuestada.",
@@ -106,9 +116,15 @@ knitr::kable(
 
 Para el desarrollo de la investigación se consideran dos variables principales: las actitudes frente a la violencia basada en género y el nivel de avance académico de los estudiantes.
 
-La variable correspondiente a las actitudes frente a la violencia basada en género se obtiene mediante el ítem VBG_INACEPT_B1_5, que recoge las respuestas de los estudiantes ante la afirmación «La violencia basada en género es inaceptable». Este indicador presenta cinco categorías de respuesta, donde la categoría 5 representa el mayor grado de acuerdo con la afirmación. Por tanto, las respuestas permiten identificar diferentes niveles de aceptación o rechazo hacia la violencia basada en género.
+La variable principal se obtiene mediante el ítem VBG_INACEPT_B1_5, correspondiente a la afirmación «La violencia basada en género es inaceptable». Su elección responde a que permite aproximarse al rechazo declarado de los estudiantes frente a esta problemática y examinar su asociación con el nivel de avance académico.
 
-Por otra parte, el nivel de avance académico se identifica mediante la variable correspondiente al semestre académico, agrupada en tres categorías: inicial, intermedio y final. Esta clasificación permite comparar las actitudes de los estudiantes según la etapa de formación universitaria en la que se encuentran.
+La revisión de los archivos originales en formato SPSS y Excel permitió comprobar que esta variable contiene cinco códigos de respuesta, comprendidos entre 1 y 5. Sin embargo, los archivos revisados no presentan etiquetas descriptivas que permitan identificar con exactitud el significado de cada categoría. Por esta razón, se mantienen los códigos originales y su correspondencia con los niveles de acuerdo deberá confirmarse mediante el cuestionario original.
+
+Aunque la estructura de los códigos sugiere una escala ordinal, el sentido y el orden de las categorías deben verificarse antes de realizar interpretaciones definitivas sobre los diferentes grados de acuerdo o desacuerdo.
+
+Es importante reconocer que un solo ítem no permite medir todas las dimensiones de las actitudes frente a la violencia basada en género. Además, las respuestas pueden estar condicionadas por la deseabilidad social, debido a que los participantes podrían responder de acuerdo con lo que consideran socialmente aceptable. Por tanto, este indicador constituye una aproximación a las actitudes declaradas y no necesariamente al comportamiento efectivo de los estudiantes.
+
+Por otra parte, el nivel de avance académico se identifica mediante la variable NIVEL_SEMSTRE, correspondiente al semestre académico agrupado en tres categorías: inicial, intermedio y final. Esta clasificación permite comparar las respuestas de los estudiantes según la etapa de formación universitaria en la que se encuentran.
 
 Adicionalmente, se incorporan variables sociodemográficas y socioeconómicas, como el sexo, la edad, la situación laboral, la clase social autopercibida, la facultad y la zona de origen, con el propósito de caracterizar a la población encuestada y complementar el análisis de las diferencias observadas entre los estudiantes.
 
@@ -130,7 +146,7 @@ indicadores <- data.frame(
     "NIVEL_SEMSTRE"
   ),
   Categorias = c(
-    "Cinco categorías de respuesta",
+    "Cinco códigos de respuesta (1 a 5)",
     "Inicial, intermedio y final"
   ),
   Observaciones_validas = c(
@@ -150,6 +166,39 @@ kable(
 )
 ```
 
+### Verificación de la codificación de la variable principal
+
+Con la finalidad de comprobar la codificación de la variable principal, se presenta la distribución de frecuencias y porcentajes de los cinco códigos registrados en la base de datos.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: tbl-codificacion-vbg
+#| tbl-cap: "Distribución de los códigos originales de la variable VBG_INACEPT_B1_5"
+
+tabla_codigos <- base %>%
+  filter(!is.na(VBG_INACEPT_B1_5)) %>%
+  count(VBG_INACEPT_B1_5, name = "Frecuencia") %>%
+  mutate(
+    Porcentaje = round(Frecuencia / sum(Frecuencia) * 100, 2)
+  )
+
+knitr::kable(
+  tabla_codigos,
+  col.names = c(
+    "Código original",
+    "Frecuencia",
+    "Porcentaje (%)"
+  ),
+  align = c("c", "c", "c"),
+  digits = 2,
+  booktabs = TRUE
+)
+```
+
+La distribución permite comprobar la presencia de los cinco códigos de respuesta y la concentración de las observaciones en determinadas categorías. La interpretación específica de cada código se encuentra condicionada a la confirmación de las etiquetas originales del cuestionario.
+
 ## Tratamiento de datos
 
 La base de datos original contiene `r formato_numero(n_registros)` registros correspondientes a estudiantes encuestados de la Universidad Nacional de Loja. Como parte del tratamiento de la información, se revisó la disponibilidad de las variables seleccionadas y la presencia de valores faltantes.
@@ -158,7 +207,11 @@ La revisión permitió identificar que la variable correspondiente a las actitud
 
 En consecuencia, para el análisis de asociación entre el nivel de avance académico y las actitudes frente a la violencia basada en género se utilizaron `r formato_numero(n_analisis)` observaciones con información disponible en ambas variables. Esta selección permite realizar las comparaciones estadísticas correspondientes sin incorporar registros incompletos en las variables principales del análisis.
 
+La exclusión de registros con valores faltantes corresponde a un análisis de casos completos. No obstante, esta decisión no garantiza la ausencia de sesgos, debido a que no se ha determinado si los valores faltantes se distribuyen aleatoriamente entre los estudiantes encuestados.
+
 Posteriormente, se desarrolló un análisis descriptivo mediante tablas de frecuencias, porcentajes y representaciones gráficas. Para examinar la asociación entre las variables categóricas se aplicaron pruebas estadísticas de chi-cuadrado y se utilizó el coeficiente V de Cramér para evaluar la intensidad de la asociación observada.
+
+Las pruebas de asociación se interpretan considerando sus supuestos estadísticos, especialmente la independencia de las observaciones y la distribución de las frecuencias esperadas. Asimismo, los resultados corresponden a asociaciones bivariadas y no permiten afirmar que las diferencias observadas se mantengan después de controlar simultáneamente otras características de los estudiantes.
 
 ```{r}
 #| echo: false
@@ -203,4 +256,8 @@ No obstante, los resultados deben interpretarse considerando las limitaciones de
 
 Además, las actitudes analizadas corresponden a respuestas declaradas por los participantes ante una afirmación específica, por lo que no representan necesariamente sus comportamientos reales frente a situaciones de violencia basada en género.
 
-Por tanto, los resultados permiten identificar patrones y asociaciones dentro de la población encuestada, pero no establecer relaciones causales ni generalizar automáticamente los hallazgos a toda la población universitaria del país.
+Otra limitación corresponde a la falta de documentación sobre el diseño muestral, lo que impide garantizar la representatividad de los estudiantes encuestados. De igual manera, la ausencia de las etiquetas originales de la variable principal limita la interpretación específica de las categorías de respuesta.
+
+En el análisis estadístico, la ausencia de significancia no debe interpretarse como evidencia definitiva de que no existe una asociación entre las variables. Un resultado no significativo indica que, bajo las condiciones del análisis realizado, no se dispone de evidencia estadística suficiente para rechazar la hipótesis nula de independencia.
+
+Por tanto, los resultados permiten identificar patrones y asociaciones dentro del grupo de estudiantes encuestados, pero no establecer relaciones causales ni generalizar automáticamente los hallazgos a toda la población universitaria de la institución o del país.
