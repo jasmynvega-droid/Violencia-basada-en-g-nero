@@ -60,9 +60,9 @@ A partir del diagnóstico sectorial y territorial realizado a los estudiantes de
 
 ## Principales problemas identificados
 
-- ***Persistencia de actitudes que no expresan un rechazo pleno a la violencia basada en género***
+- ***Diversidad de respuestas y limitaciones en su interpretación***
 
-Aunque el `r formato_porcentaje(porcentaje_categoria5)` % de los estudiantes seleccionó la categoría 5 ante la afirmación «La violencia basada en género es inaceptable», el `r formato_porcentaje(porcentaje_restante)` % restante se distribuye entre las categorías inferiores. Esto evidencia que no todos los estudiantes manifiestan el mismo nivel de aceptación de dicha afirmación, por lo que resulta importante profundizar en sus percepciones y fortalecer los procesos de sensibilización.
+Aunque el `r formato_porcentaje(porcentaje_categoria5)` % de los estudiantes seleccionó la categoría 5 ante la afirmación «La violencia basada en género es inaceptable», el `r formato_porcentaje(porcentaje_restante)` % restante se distribuye entre las categorías 1, 2, 3 y 4. Esta distribución evidencia diferencias en las respuestas declaradas por los estudiantes. Sin embargo, debido a que las etiquetas originales del cuestionario están pendientes de confirmación, no es posible determinar con exactitud el grado de aceptación o rechazo que representa cada categoría. Por ello, resulta importante profundizar en la interpretación de estas respuestas.
 
 - ***Diferencias en las condiciones socioeconómicas de los estudiantes***
 
@@ -78,9 +78,9 @@ La procedencia de estudiantes de diferentes regiones del país implica la conviv
 
 ## Principales potencialidades identificadas
 
-- ***Predominio de respuestas favorables al rechazo de la violencia basada en género***
+- ***Identificación de patrones en las respuestas estudiantiles***
 
-La concentración del `r formato_porcentaje(porcentaje_categoria5)` % de respuestas en la categoría 5 constituye una condición favorable para promover una cultura universitaria basada en el respeto y la igualdad, siempre que esta categoría represente el máximo grado de acuerdo con la afirmación evaluada.
+La concentración del `r formato_porcentaje(porcentaje_categoria5)` % de las respuestas en la categoría 5 permite identificar un patrón predominante entre los estudiantes encuestados. Este resultado constituye un punto de partida para profundizar en el estudio de las actitudes frente a la violencia basada en género y orientar futuras estrategias de sensibilización. No obstante, su interpretación como una actitud favorable al rechazo de la violencia requiere confirmar el significado original de esta categoría.
 
 - *Participación de estudiantes de diferentes niveles académicos*
 
@@ -93,3 +93,4 @@ Aunque predomina la región Sierra con el `r formato_porcentaje(porcentaje_sierr
 - ***Disponibilidad de información para orientar intervenciones***
 
 La encuesta aplicada a `r formato_numero(n_registros)` estudiantes proporciona información sobre características demográficas, académicas, socioeconómicas y territoriales, lo que constituye una base para identificar grupos de interés y diseñar acciones de prevención más ajustadas a las características de la población universitaria.
+
