@@ -90,7 +90,7 @@ variables <- data.frame(
   )
 )
 
-knitr::kable(
+tabla_variables <- knitr::kable(
   variables,
   booktabs = TRUE,
   align = c("l", "l", "c", "l"),
@@ -110,6 +110,17 @@ knitr::kable(
     0,
     bold = TRUE
   )
+
+if (knitr::is_latex_output()) {
+  tabla_variables <- tabla_variables %>%
+    kableExtra::column_spec(1, width = "2.6cm") %>%
+    kableExtra::column_spec(2, width = "2.8cm") %>%
+    kableExtra::column_spec(3, width = "3.1cm") %>%
+    kableExtra::column_spec(4, width = "5.0cm") %>%
+    kableExtra::kable_styling(latex_options = "scale_down")
+}
+
+tabla_variables
 ```
 
 ## Construcción de indicadores
