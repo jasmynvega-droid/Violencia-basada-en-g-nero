@@ -1,5 +1,13 @@
 # Introducción
 
+```{r}
+#| include: false
+
+source("scripts/cargar_datos.R")
+
+n_registros <- nrow(base)
+```
+
 ## Contextualización del problema
 
 La violencia basada en género constituye una problemática social que afecta las relaciones entre las personas y se encuentra vinculada con factores culturales, educativos y sociales que pueden contribuir a su aceptación, normalización o rechazo. Aunque en los últimos años se han desarrollado iniciativas orientadas a promover la igualdad de género y prevenir distintas manifestaciones de violencia, todavía persisten creencias y comportamientos que dificultan su erradicación.
@@ -16,7 +24,7 @@ A pesar de los avances en materia de igualdad de género y de las iniciativas or
 
 En este contexto, resulta relevante analizar si el nivel de avance académico de los estudiantes se relaciona con sus actitudes de aceptación o rechazo hacia la violencia basada en género. A medida que los estudiantes avanzan en su formación universitaria, pueden estar expuestos a nuevas experiencias, conocimientos y espacios de reflexión que contribuyan a modificar sus percepciones. Sin embargo, estas actitudes también pueden estar relacionadas con factores personales, familiares, sociales y culturales, por lo que no es posible atribuir sus diferencias únicamente a la formación académica.
 
-En la Universidad Nacional de Loja, la información obtenida mediante una encuesta aplicada a 1.452 estudiantes permite examinar las actitudes frente a la violencia basada en género y su relación con distintas características sociodemográficas y académicas. No obstante, es necesario determinar si existen diferencias estadísticamente significativas entre los estudiantes de los niveles inicial, intermedio y final de su formación universitaria.
+En la Universidad Nacional de Loja, la información obtenida mediante una encuesta aplicada a `r formato_numero(n_registros)` estudiantes permite examinar las actitudes frente a la violencia basada en género y su relación con distintas características sociodemográficas y académicas. No obstante, es necesario determinar si existen diferencias estadísticamente significativas entre los estudiantes de los niveles inicial, intermedio y final de su formación universitaria.
 
 Por ello, la presente investigación busca analizar la asociación entre el nivel de avance académico y las actitudes frente a la violencia basada en género, considerando además las características de la población encuestada. Este análisis permitirá identificar patrones y diferencias dentro del entorno universitario, aportando evidencia que pueda contribuir a la comprensión de esta problemática y orientar futuras estrategias de sensibilización y prevención.
 
@@ -52,7 +60,7 @@ Finalmente, el estudio tiene relevancia académica porque utiliza información c
 
 ## Alcance
 
-La investigación se desarrolla a partir de una encuesta aplicada a 1.452 estudiantes de la Universidad Nacional de Loja, con el propósito de analizar sus actitudes frente a la violencia basada en género y su asociación con el nivel de avance académico. El estudio considera características sociodemográficas, académicas y socioeconómicas, entre ellas el sexo, la edad, la facultad, la situación laboral, la clase social autopercibida y la zona de origen.
+La investigación se desarrolla a partir de una encuesta aplicada a `r formato_numero(n_registros)` estudiantes de la Universidad Nacional de Loja, con el propósito de analizar sus actitudes frente a la violencia basada en género y su asociación con el nivel de avance académico. El estudio considera características sociodemográficas, académicas y socioeconómicas, entre ellas el sexo, la edad, la facultad, la situación laboral, la clase social autopercibida y la zona de origen.
 
 El análisis tiene un alcance descriptivo y asociativo. En primer lugar, se caracteriza a la población encuestada mediante distribuciones de frecuencias, porcentajes y representaciones gráficas. Posteriormente, se examina la relación entre el nivel de avance académico y las actitudes frente a la violencia basada en género mediante pruebas estadísticas de asociación. También se consideran las diferencias relacionadas con el sexo y la zona de origen de los estudiantes.
 
