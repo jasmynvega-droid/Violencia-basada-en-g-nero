@@ -93,4 +93,4 @@ Aunque predomina la región Sierra con el `r formato_porcentaje(porcentaje_sierr
 - ***Disponibilidad de información para orientar intervenciones***
 
 La encuesta aplicada a `r formato_numero(n_registros)` estudiantes proporciona información sobre características demográficas, académicas, socioeconómicas y territoriales, lo que constituye una base para identificar grupos de interés y diseñar acciones de prevención más ajustadas a las características de la población universitaria.
-```
+
