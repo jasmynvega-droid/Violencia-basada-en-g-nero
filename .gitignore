@@ -1,7 +1,25 @@
+# Archivos temporales de RStudio
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
 
+# Archivos temporales de Quarto
 /.quarto/
 **/*.quarto_ipynb
+
+# Resultados generados por Quarto
+/_book/
+**/*_files/
+
+# Archivos locales de renv
+/renv/library/
+/renv/staging/
+/renv/cache/
+
+# Archivos temporales de LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
