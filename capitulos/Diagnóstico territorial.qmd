@@ -1,11 +1,5 @@
 
-# Diagnóstico territorial 
-
-El diagnóstico territorial permite analizar la distribución geográfica de los estudiantes encuestados de la Universidad Nacional de Loja, con el propósito de identificar posibles diferencias en las actitudes frente a la violencia basada en género según su procedencia o lugar de residencia. Este análisis resulta importante porque las características sociales, culturales y económicas de cada territorio pueden influir en las percepciones y experiencias de la población estudiantil.
-
-## Distribución territorial de los estudiantes según región de origen
-
-El diagnóstico territorial permite identificar la procedencia geográfica de los estudiantes encuestados de la Universidad Nacional de Loja y analizar las diferencias en su distribución según la región y zona de origen. Esta información contribuye a contextualizar las características territoriales de la población universitaria y constituye una base para examinar posteriormente las actitudes frente a la violencia basada en género.
+# Diagnóstico territorial
 
 ```{r}
 #| label: setup-territorial
@@ -17,10 +11,41 @@ library(ggplot2)
 library(tidyr)
 library(scales)
 
-ruta <- "C:/Users/Leander Gualan/OneDrive/Desktop/Git_hub/Violencia basada en género/datos/originales/V9_VBG_IES_5_UNL.sav"
+# Cargar y validar la base de datos
+source("scripts/cargar_datos.R")
 
-base <- read_sav(ruta)
+# Validar las variables territoriales
+variables_territoriales <- c("REG_ORIG_18", "ZONA_ORIG_19")
+
+if (!all(variables_territoriales %in% names(base))) {
+  stop("No se encuentran todas las variables territoriales requeridas.")
+}
+
+# Formato de porcentajes para la narrativa
+porcentaje_texto <- function(x, digitos = 2) {
+  formatC(x, format = "f", digits = digitos, decimal.mark = ",")
+}
+
+# Obtener porcentajes según categoría
+obtener_porcentaje <- function(tabla, columna, categoria) {
+  valores <- tabla$Porcentaje[
+    tolower(trimws(as.character(tabla[[columna]]))) ==
+      tolower(trimws(categoria))
+  ]
+
+  if (length(valores) != 1) {
+    stop(paste("Revisar la categoría:", categoria))
+  }
+
+  porcentaje_texto(valores)
+}
 ```
+
+El diagnóstico territorial permite analizar la distribución geográfica de los estudiantes encuestados de la Universidad Nacional de Loja, con el propósito de identificar posibles diferencias en las actitudes frente a la violencia basada en género según su procedencia o lugar de residencia. Este análisis resulta importante porque las características sociales, culturales y económicas de cada territorio pueden influir en las percepciones y experiencias de la población estudiantil.
+
+## Distribución territorial de los estudiantes según región de origen
+
+El diagnóstico territorial permite identificar la procedencia geográfica de los estudiantes encuestados de la Universidad Nacional de Loja y analizar las diferencias en su distribución según la región y zona de origen. Esta información contribuye a contextualizar las características territoriales de la población universitaria y constituye una base para examinar posteriormente las actitudes frente a la violencia basada en género.
 
 ```{r}
 #| label: fig-region-origen
@@ -59,7 +84,7 @@ ggplot(tabla_region,
   theme_minimal()
 ```
 
-Los resultados muestran que el 74,93 % de los estudiantes encuestados proviene de la región Sierra, seguida de la Costa con el 14,46 % y la Amazonía con el 8,82 %. En menor proporción se encuentran los estudiantes procedentes de otros países (1,65 %) y Galápagos (0,14 %). Esta distribución evidencia una marcada concentración de estudiantes de la Sierra, lo cual puede relacionarse con la ubicación geográfica de la Universidad Nacional de Loja y su cercanía con las provincias de esta región. Sin embargo, la presencia de estudiantes de otras regiones refleja la diversidad territorial de la población universitaria, aspecto importante para comprender los diferentes contextos sociales y culturales en los que se desarrollan las percepciones sobre la violencia basada en género.
+Los resultados muestran que el `r obtener_porcentaje(tabla_region, "Region", "Sierra")` % de los estudiantes encuestados proviene de la región Sierra, seguida de la Costa con el `r obtener_porcentaje(tabla_region, "Region", "Costa")` % y la Amazonía con el `r obtener_porcentaje(tabla_region, "Region", "Amazonía")` %. En menor proporción se encuentran los estudiantes procedentes de otros países (`r obtener_porcentaje(tabla_region, "Region", "Otro país")` %) y Galápagos (`r obtener_porcentaje(tabla_region, "Region", "Galápagos")` %). Esta distribución evidencia una marcada concentración de estudiantes de la Sierra, lo cual puede relacionarse con la ubicación geográfica de la Universidad Nacional de Loja y su cercanía con las provincias de esta región. Sin embargo, la presencia de estudiantes de otras regiones refleja la diversidad territorial de la población universitaria, aspecto importante para comprender los diferentes contextos sociales y culturales en los que se desarrollan las percepciones sobre la violencia basada en género.
 
 ## Distribución de los estudiantes según zona de origen
 
@@ -113,6 +138,6 @@ ggplot(
   )
 ```
 
-Los resultados muestran que el 62,67 % de los estudiantes encuestados proviene de zonas urbanas, mientras que el 37,33 % corresponde a zonas rurales. Esta distribución evidencia una mayor participación de estudiantes de procedencia urbana dentro de la muestra analizada. Sin embargo, esta diferencia no permite afirmar por sí sola que los estudiantes de zonas rurales tengan menores oportunidades de acceso a la educación superior, puesto que sería necesario considerar otros factores, como la distribución poblacional, las condiciones económicas y las oportunidades educativas de cada territorio.
+Los resultados muestran que el `r obtener_porcentaje(tabla_zona, "Zona", "Zona urbana")` % de los estudiantes encuestados proviene de zonas urbanas, mientras que el `r obtener_porcentaje(tabla_zona, "Zona", "Zona rural")` % corresponde a zonas rurales. Esta distribución evidencia una mayor participación de estudiantes de procedencia urbana dentro de la muestra analizada. Sin embargo, esta diferencia no permite afirmar por sí sola que los estudiantes de zonas rurales tengan menores oportunidades de acceso a la educación superior, puesto que sería necesario considerar otros factores, como la distribución poblacional, las condiciones económicas y las oportunidades educativas de cada territorio.
 
 Desde la perspectiva de la violencia basada en género, la procedencia territorial constituye una característica relevante para el análisis, debido a que los estudiantes pueden desarrollarse en contextos sociales y culturales diferentes. No obstante, los porcentajes presentados únicamente describen la composición territorial de la muestra y no permiten determinar si existen diferencias en las actitudes frente a la violencia basada en género entre estudiantes urbanos y rurales. Para establecer esta relación sería necesario comparar directamente las respuestas de ambos grupos mediante un análisis estadístico.
