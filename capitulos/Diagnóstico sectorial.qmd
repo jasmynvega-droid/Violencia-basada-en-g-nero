@@ -436,7 +436,7 @@ Los resultados muestran que la mayoría de los encuestados se identifica con la 
 
 ## Actitudes frente a la violencia basada en género
 
-El análisis utiliza las respuestas declaradas por los estudiantes encuestados ante la afirmación «La violencia basada en género es inaceptable», registrada en la variable VBG_INACEPT_B1_5. Se identifican cinco códigos de respuesta, del 1 al 5, cuyas etiquetas originales están pendientes de confirmación. Este ítem permite aproximarse a una dimensión específica de las actitudes, pero no mide todas sus dimensiones ni los comportamientos reales y puede estar sujeto a deseabilidad social.
+El análisis utiliza las respuestas declaradas por los estudiantes encuestados ante la afirmación «La violencia basada en género es inaceptable», registrada en la variable VBG_INACEPT_B1_5. Esta variable se mide mediante una escala de Likert de cinco categorías, cuya codificación fue confirmada por el docente: totalmente en desacuerdo, en desacuerdo, ni de acuerdo ni en desacuerdo, de acuerdo y totalmente de acuerdo. Este ítem permite aproximarse a una dimensión específica de las actitudes, pero no mide todas sus dimensiones ni los comportamientos reales y puede estar sujeto a deseabilidad social.
 
 ```{r}
 #| label: tbl-actitudes-vbg
@@ -448,7 +448,17 @@ El análisis utiliza las respuestas declaradas por los estudiantes encuestados a
 
 tabla_vbg <- base %>%
   mutate(
-    Actitud = haven::as_factor(VBG_INACEPT_B1_5)
+    Actitud = factor(
+      as.numeric(VBG_INACEPT_B1_5),
+      levels = 1:5,
+      labels = c(
+        "Totalmente en desacuerdo",
+        "En desacuerdo",
+        "Ni de acuerdo ni en desacuerdo",
+        "De acuerdo",
+        "Totalmente de acuerdo"
+      )
+    )
   ) %>%
   filter(!is.na(Actitud)) %>%
   count(Actitud, name = "Frecuencia") %>%
@@ -509,7 +519,7 @@ ggplot(
   )
 ```
 
-Los resultados muestran que el `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 5, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % de los encuestados seleccionó la categoría 5 respecto a la afirmación «La violencia basada en género es inaceptable», seguido del `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 4, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % en la categoría 4. En contraste, las categorías 1, 2 y 3 presentan porcentajes menores. Esto evidencia una concentración de respuestas en los códigos numéricos 4 y 5. Su significado en términos de aceptación o rechazo debe confirmarse mediante las etiquetas originales del cuestionario.
+Los resultados muestran que el `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 5, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % de los encuestados está totalmente de acuerdo con la afirmación «La violencia basada en género es inaceptable», seguido del `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 4, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % que manifiesta estar de acuerdo. En contraste, las categorías de desacuerdo y la posición neutral presentan porcentajes menores. Estos resultados reflejan que la mayoría de los estudiantes encuestados manifiesta un rechazo hacia la violencia basada en género, aunque las respuestas declaradas no necesariamente representan su comportamiento ante situaciones reales de violencia.
 
 ## Actitudes frente a la violencia basada en género según el nivel de avance académico
 
@@ -541,7 +551,13 @@ tabla_vbg_nivel <- datos_vbg_nivel %>%
     Actitud = factor(
       Actitud,
       levels = 1:5,
-      labels = paste("Categoría", 1:5)
+      labels = c(
+        "Totalmente en desacuerdo",
+        "En desacuerdo",
+        "Ni de acuerdo ni en desacuerdo",
+        "De acuerdo",
+        "Totalmente de acuerdo"
+      )
     )
   )
 ```
@@ -583,4 +599,4 @@ ggplot(
   )
 ```
 
-Los resultados muestran que la categoría 5 predomina en los tres niveles de avance académico, representando aproximadamente el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Categoría 5"), "Nivel", "inicial", 0)` % en el nivel inicial, el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Categoría 5"), "Nivel", "intermedio", 0)` % en el intermedio y el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Categoría 5"), "Nivel", "final", 0)` % en el final. Se observa una mayor proporción de respuestas en la categoría 5 en los niveles intermedio y final respecto al inicial. Estas diferencias son descriptivas y no demuestran cambios individuales ni una asociación estadísticamente significativa. La evaluación estadística se desarrolla en el capítulo de Evidencia empírica.
+Los resultados muestran que la categoría totalmente de acuerdo predomina en los tres niveles de avance académico, representando aproximadamente el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "inicial", 0)` % en el nivel inicial, el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "intermedio", 0)` % en el intermedio y el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "final", 0)` % en el final. Se observa una mayor proporción de respuestas de total acuerdo con el rechazo de la violencia basada en género en los niveles intermedio y final respecto al inicial. Estas diferencias son descriptivas y no demuestran cambios individuales ni una asociación estadísticamente significativa. La evaluación estadística se desarrolla en el capítulo de Evidencia empírica.

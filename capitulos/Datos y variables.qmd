@@ -129,9 +129,9 @@ Para el desarrollo de la investigación se consideran dos variables principales:
 
 La variable principal se obtiene mediante el ítem VBG_INACEPT_B1_5, correspondiente a la afirmación «La violencia basada en género es inaceptable». Su elección responde a que permite aproximarse al rechazo declarado de los estudiantes frente a esta problemática y examinar su asociación con el nivel de avance académico.
 
-La revisión de los archivos originales en formato SPSS y Excel permitió comprobar que esta variable contiene cinco códigos de respuesta, comprendidos entre 1 y 5. Sin embargo, los archivos revisados no presentan etiquetas descriptivas que permitan identificar con exactitud el significado de cada categoría. Por esta razón, se mantienen los códigos originales y su correspondencia con los niveles de acuerdo deberá confirmarse mediante el cuestionario original.
+La revisión de los archivos originales en formato SPSS y Excel permitió comprobar que la variable VBG_INACEPT_B1_5 contiene cinco categorías de respuesta, codificadas mediante una escala de Likert. La correspondencia entre los códigos numéricos y sus respectivas categorías fue confirmada por el docente.
 
-Aunque la estructura de los códigos sugiere una escala ordinal, el sentido y el orden de las categorías deben verificarse antes de realizar interpretaciones definitivas sobre los diferentes grados de acuerdo o desacuerdo.
+La escala se encuentra conformada por cinco niveles: 1 = totalmente en desacuerdo, 2 = en desacuerdo, 3 = ni de acuerdo ni en desacuerdo, 4 = de acuerdo y 5 = totalmente de acuerdo. Por tanto, la variable presenta una naturaleza ordinal, en la que los valores más altos representan un mayor grado de acuerdo con la afirmación de que la violencia basada en género es inaceptable.
 
 Es importante reconocer que un solo ítem no permite medir todas las dimensiones de las actitudes frente a la violencia basada en género. Además, las respuestas pueden estar condicionadas por la deseabilidad social, debido a que los participantes podrían responder de acuerdo con lo que consideran socialmente aceptable. Por tanto, este indicador constituye una aproximación a las actitudes declaradas y no necesariamente al comportamiento efectivo de los estudiantes.
 
@@ -157,7 +157,7 @@ indicadores <- data.frame(
     "NIVEL_SEMSTRE"
   ),
   Categorias = c(
-    "Cinco códigos de respuesta (1 a 5)",
+    "Escala de Likert de cinco categorías (1 a 5)",
     "Inicial, intermedio y final"
   ),
   Observaciones_validas = c(
@@ -181,34 +181,49 @@ kable(
 
 Con la finalidad de comprobar la codificación de la variable principal, se presenta la distribución de frecuencias y porcentajes de los cinco códigos registrados en la base de datos.
 
+
 ```{r}
 #| echo: false
 #| message: false
 #| warning: false
 #| label: tbl-codificacion-vbg
-#| tbl-cap: "Distribución de los códigos originales de la variable VBG_INACEPT_B1_5"
+#| tbl-cap: "Distribución de las categorías de la escala de Likert"
 
 tabla_codigos <- base %>%
   filter(!is.na(VBG_INACEPT_B1_5)) %>%
   count(VBG_INACEPT_B1_5, name = "Frecuencia") %>%
   mutate(
+    Categoria = factor(
+      as.numeric(VBG_INACEPT_B1_5),
+      levels = 1:5,
+      labels = c(
+        "Totalmente en desacuerdo",
+        "En desacuerdo",
+        "Ni de acuerdo ni en desacuerdo",
+        "De acuerdo",
+        "Totalmente de acuerdo"
+      )
+    ),
     Porcentaje = round(Frecuencia / sum(Frecuencia) * 100, 2)
-  )
+  ) %>%
+  select(VBG_INACEPT_B1_5, Categoria, Frecuencia, Porcentaje)
 
 knitr::kable(
   tabla_codigos,
   col.names = c(
     "Código original",
+    "Categoría",
     "Frecuencia",
     "Porcentaje (%)"
   ),
-  align = c("c", "c", "c"),
+  align = c("c", "l", "c", "c"),
   digits = 2,
   booktabs = TRUE
 )
 ```
 
-La distribución permite comprobar la presencia de los cinco códigos de respuesta y la concentración de las observaciones en determinadas categorías. La interpretación específica de cada código se encuentra condicionada a la confirmación de las etiquetas originales del cuestionario.
+
+La distribución de las respuestas evidencia una concentración en las categorías de acuerdo y totalmente de acuerdo, especialmente en esta última. Esto refleja que la mayoría de los estudiantes encuestados manifiesta una actitud de rechazo frente a la violencia basada en género. Sin embargo, estas respuestas representan actitudes declaradas y no necesariamente los comportamientos de los estudiantes ante situaciones reales de violencia.
 
 ## Tratamiento de datos
 
@@ -267,7 +282,7 @@ No obstante, los resultados deben interpretarse considerando las limitaciones de
 
 Además, las actitudes analizadas corresponden a respuestas declaradas por los participantes ante una afirmación específica, por lo que no representan necesariamente sus comportamientos reales frente a situaciones de violencia basada en género.
 
-Otra limitación corresponde a la falta de documentación sobre el diseño muestral, lo que impide garantizar la representatividad de los estudiantes encuestados. De igual manera, la ausencia de las etiquetas originales de la variable principal limita la interpretación específica de las categorías de respuesta.
+Otra limitación corresponde a la falta de documentación sobre el diseño muestral, lo que impide garantizar la representatividad de los estudiantes encuestados. Si bien se confirmó el significado de las categorías de la escala de Likert, la utilización de un único ítem limita la evaluación de las diferentes dimensiones de las actitudes frente a la violencia basada en género.
 
 En el análisis estadístico, la ausencia de significancia no debe interpretarse como evidencia definitiva de que no existe una asociación entre las variables. Un resultado no significativo indica que, bajo las condiciones del análisis realizado, no se dispone de evidencia estadística suficiente para rechazar la hipótesis nula de independencia.
 
