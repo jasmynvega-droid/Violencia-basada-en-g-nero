@@ -13,7 +13,7 @@ source("scripts/cargar_datos.R")
 
 # Validar las variables del análisis empírico
 variables_empiricas <- c(
-  "NIVEL_SEMESTRE",
+  "NIVEL_SEMSTRE",
   "VBG_INACEPT_B1_5",
   "SEXO_13",
   "ZONA_ORIG_19"
@@ -56,7 +56,7 @@ evidencia_asociacion <- function(p) {
 # Preparar la muestra del análisis general
 datos_empiricos <- base %>%
   transmute(
-    Nivel = haven::as_factor(NIVEL_SEMESTRE),
+    Nivel = haven::as_factor(NIVEL_SEMSTRE),
     Actitud = factor(as.numeric(VBG_INACEPT_B1_5))
   ) %>%
   filter(!is.na(Nivel), !is.na(Actitud))
