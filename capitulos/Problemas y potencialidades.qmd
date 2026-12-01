@@ -1,5 +1,59 @@
 # Problemas y potencialidades
 
+```{r}
+#| include: false
+
+source("scripts/cargar_datos.R")
+
+n_registros <- nrow(base)
+
+formato_porcentaje <- function(x) {
+  formatC(x, format = "f", digits = 2, decimal.mark = ",")
+}
+
+# Actitudes frente a la violencia basada en género
+
+actitud <- as.numeric(base$VBG_INACEPT_B1_5)
+
+porcentaje_categoria5 <- 100 * sum(actitud == 5, na.rm = TRUE) /
+  sum(!is.na(actitud))
+
+porcentaje_restante <- 100 - porcentaje_categoria5
+
+# Situación laboral
+
+laboral <- as.character(haven::as_factor(base$TRAB_EST_9))
+
+porcentaje_trabajo <- 100 * sum(
+  grepl("^Estudio y trabajo", laboral) & !is.na(laboral)
+) / sum(!is.na(laboral))
+
+# Zona de origen
+
+zona <- as.character(haven::as_factor(base$ZONA_ORIG_19))
+
+porcentaje_urbana <- 100 * sum(zona == "Zona urbana", na.rm = TRUE) /
+  sum(!is.na(zona))
+
+porcentaje_rural <- 100 * sum(zona == "Zona rural", na.rm = TRUE) /
+  sum(!is.na(zona))
+
+# Región de origen
+
+region <- as.character(haven::as_factor(base$REG_ORIG_18))
+
+porcentaje_region <- function(categoria) {
+  100 * sum(region == categoria, na.rm = TRUE) /
+    sum(!is.na(region))
+}
+
+porcentaje_sierra <- porcentaje_region("Sierra")
+porcentaje_costa <- porcentaje_region("Costa")
+porcentaje_amazonia <- porcentaje_region("Amazonía")
+porcentaje_otro_pais <- porcentaje_region("Otro país")
+porcentaje_galapagos <- porcentaje_region("Galápagos")
+```
+
 ## Identificación de problemas y potencialidades
 
 A partir del diagnóstico sectorial y territorial realizado a los estudiantes de la Universidad Nacional de Loja, se identifican diferentes problemas y potencialidades relacionados con las actitudes frente a la violencia basada en género. Este análisis permite reconocer aspectos que requieren mayor atención, así como condiciones favorables que pueden contribuir al desarrollo de estrategias de prevención, sensibilización y fortalecimiento de la convivencia universitaria.
@@ -8,15 +62,15 @@ A partir del diagnóstico sectorial y territorial realizado a los estudiantes de
 
 - ***Persistencia de actitudes que no expresan un rechazo pleno a la violencia basada en género***
 
-Aunque el 76,79 % de los estudiantes seleccionó la categoría 5 ante la afirmación «La violencia basada en género es inaceptable», el 23,21 % restante se distribuye entre las categorías inferiores. Esto evidencia que no todos los estudiantes manifiestan el mismo nivel de aceptación de dicha afirmación, por lo que resulta importante profundizar en sus percepciones y fortalecer los procesos de sensibilización.
+Aunque el `r formato_porcentaje(porcentaje_categoria5)` % de los estudiantes seleccionó la categoría 5 ante la afirmación «La violencia basada en género es inaceptable», el `r formato_porcentaje(porcentaje_restante)` % restante se distribuye entre las categorías inferiores. Esto evidencia que no todos los estudiantes manifiestan el mismo nivel de aceptación de dicha afirmación, por lo que resulta importante profundizar en sus percepciones y fortalecer los procesos de sensibilización.
 
 - ***Diferencias en las condiciones socioeconómicas de los estudiantes***
 
-Los resultados muestran que el 48,83 % de los encuestados combina sus estudios con actividades laborales. Esta situación refleja la existencia de responsabilidades económicas que pueden dificultar la participación en actividades universitarias complementarias, incluidos los programas de prevención y sensibilización sobre violencia basada en género.
+Los resultados muestran que el `r formato_porcentaje(porcentaje_trabajo)` % de los encuestados combina sus estudios con actividades laborales. Esta situación refleja la existencia de responsabilidades económicas que pueden dificultar la participación en actividades universitarias complementarias, incluidos los programas de prevención y sensibilización sobre violencia basada en género.
 
 - ***Desigualdades territoriales en la procedencia estudiantil***
 
-El 62,67 % de los estudiantes proviene de zonas urbanas, mientras que el 37,33 % procede de zonas rurales. Esta diferencia evidencia una menor representación de estudiantes rurales en la población encuestada, aunque por sí sola no permite determinar si existen barreras de acceso a la educación superior o mayores niveles de violencia en estos territorios.
+El `r formato_porcentaje(porcentaje_urbana)` % de los estudiantes proviene de zonas urbanas, mientras que el `r formato_porcentaje(porcentaje_rural)` % procede de zonas rurales. Esta diferencia evidencia una menor representación de estudiantes rurales en la población encuestada, aunque por sí sola no permite determinar si existen barreras de acceso a la educación superior o mayores niveles de violencia en estos territorios.
 
 - ***Diversidad de contextos sociales y culturales***
 
@@ -26,7 +80,7 @@ La procedencia de estudiantes de diferentes regiones del país implica la conviv
 
 - ***Predominio de respuestas favorables al rechazo de la violencia basada en género***
 
-La concentración del 76,79 % de respuestas en la categoría 5 constituye una condición favorable para promover una cultura universitaria basada en el respeto y la igualdad, siempre que esta categoría represente el máximo grado de acuerdo con la afirmación evaluada.
+La concentración del `r formato_porcentaje(porcentaje_categoria5)` % de respuestas en la categoría 5 constituye una condición favorable para promover una cultura universitaria basada en el respeto y la igualdad, siempre que esta categoría represente el máximo grado de acuerdo con la afirmación evaluada.
 
 - *Participación de estudiantes de diferentes niveles académicos*
 
@@ -34,8 +88,8 @@ La presencia de estudiantes de nivel inicial, intermedio y final permite desarro
 
 - ***Diversidad territorial de la población universitaria***
 
-Aunque predomina la región Sierra con el 74,93 %, también existe participación de estudiantes de la Costa (14,46 %), Amazonía (8,82 %), otros países (1,65 %) y Galápagos (0,14 %). Esta diversidad representa una oportunidad para fomentar el intercambio de experiencias y promover una comprensión más amplia de la violencia basada en género.
+Aunque predomina la región Sierra con el `r formato_porcentaje(porcentaje_sierra)` %, también existe participación de estudiantes de la Costa (`r formato_porcentaje(porcentaje_costa)` %), Amazonía (`r formato_porcentaje(porcentaje_amazonia)` %), otros países (`r formato_porcentaje(porcentaje_otro_pais)` %) y Galápagos (`r formato_porcentaje(porcentaje_galapagos)` %). Esta diversidad representa una oportunidad para fomentar el intercambio de experiencias y promover una comprensión más amplia de la violencia basada en género.
 
 - ***Disponibilidad de información para orientar intervenciones***
 
-La encuesta aplicada a 1.452 estudiantes proporciona información sobre características demográficas, académicas, socioeconómicas y territoriales, lo que constituye una base para identificar grupos de interés y diseñar acciones de prevención más ajustadas a las características de la población universitaria.
+La encuesta aplicada a `r formato_numero(n_registros)` estudiantes proporciona información sobre características demográficas, académicas, socioeconómicas y territoriales, lo que constituye una base para identificar grupos de interés y diseñar acciones de prevención más ajustadas a las características de la población universitaria.
