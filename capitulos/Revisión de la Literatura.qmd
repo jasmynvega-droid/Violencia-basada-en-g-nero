@@ -32,25 +32,26 @@ La procedencia territorial y la diversidad cultural también pueden influir en l
 
 ## Matriz comparativa de antecedentes empíricos
 
-La siguiente matriz reúne los estudios más cercanos a la pregunta de investigación, considerando la población estudiada, las dimensiones analizadas y las diferencias respecto al presente trabajo.
+La siguiente matriz reúne los estudios más relacionados con la pregunta de investigación, considerando la población estudiada, la metodología empleada, los principales resultados y las diferencias respecto al presente trabajo.
 
-| Estudio | Población y enfoque | Dimensión analizada | Diferencia con el presente estudio |
+| Estudio | Población y metodología | Principales resultados | Diferencia con el presente estudio |
 |---|---|---|---|
-| @art01 | Estudiantes universitarios de Turquía. | Actitudes hacia la violencia en el noviazgo y roles de género. | Analiza dimensiones específicas de las relaciones de pareja. |
-| @art39 | Estudiantes universitarios turcos. | Actitudes hacia la violencia, autoestima y roles de género. | Incorpora factores psicológicos y sociales. |
-| @art40 | Estudiantes universitarios. | Autoestima, percepción de género y actitudes hacia la violencia en el noviazgo. | Examina características individuales diferentes del avance académico. |
-| @art19 | Estudiantes universitarios. | Actitudes hacia la violencia contra las mujeres, autoeficacia y flexibilidad cognitiva. | Considera dimensiones psicológicas que no mide nuestro indicador principal. |
-| @G_ner_2026 | Estudiantes de ciencias de la salud. | Percepción de género y aceptación de mitos sobre violencia en el noviazgo. | Considera el nivel académico, pero utiliza un instrumento diferente. |
-| @art43 | Estudiantes universitarios de Italia. | Representaciones psicosociales de la violencia basada en género. | Examina una dimensión más amplia de las percepciones estudiantiles. |
-| @art45 | Población ecuatoriana. | Validación psicométrica del cuestionario sobre violencia en el noviazgo. | Se concentra en la evaluación de un instrumento de medición. |
-| @art16 | Estudiantes LGBTQ+ de universidades ecuatorianas. | Experiencias y consecuencias de la violencia basada en género. | Analiza victimización y no directamente actitudes declaradas según el avance académico. |
+| @art01 | 1.866 estudiantes universitarios de Turquía; estudio transversal. | Identifica una asociación positiva entre las actitudes hacia la violencia en el noviazgo y los roles de género. | Analiza dimensiones específicas de las relaciones de pareja, mientras que el presente estudio se centra en el nivel de avance académico. |
+| @art39 | Estudiantes universitarios de Turquía; estudio descriptivo correlacional. | Identifica diferencias según el sexo y relaciones entre la autoestima, los roles de género y las actitudes hacia la violencia en el noviazgo. | Incorpora características psicológicas y sociales que no forman parte del indicador principal de esta investigación. |
+| @art40 | 686 estudiantes universitarios; estudio descriptivo, correlacional y transversal. | Encuentra relaciones entre la autoestima, la percepción de género y las actitudes hacia la violencia en el noviazgo. | Examina características individuales diferentes del nivel de avance académico. |
+| @art19 | 655 estudiantes del área de salud de Turquía; estudio transversal y correlacional. | Encuentra correlaciones positivas muy débiles entre el rechazo a la violencia contra las mujeres, la flexibilidad cognitiva y la autoeficacia. | Incorpora dimensiones psicológicas que no son medidas por el indicador principal del presente estudio. |
+| @G_ner_2026 | 628 estudiantes de Ciencias de la Salud de Turquía; estudio transversal. | Identifica una asociación entre la percepción de género y la aceptación de mitos sobre violencia en el noviazgo. También examina el nivel académico. | Constituye un antecedente cercano a la pregunta de investigación, aunque utiliza escalas específicas y una población diferente. |
+| @art43 | Estudiantes universitarios de Italia; estudio cualitativo. | Examina las representaciones estudiantiles y las diferencias en el reconocimiento de distintas manifestaciones de violencia basada en género. | Analiza las percepciones mediante un enfoque cualitativo, mientras que esta investigación utiliza un análisis cuantitativo de las respuestas declaradas. |
+| @art45 | 340 estudiantes de dos universidades ecuatorianas; estudio de validación psicométrica. | Identifica cuatro dimensiones del cuestionario DVQ-R y una consistencia interna de 0,839. | Se concentra en la validación de un instrumento multidimensional, mientras que esta investigación utiliza un ítem específico. |
+| @art16 | 791 estudiantes LGBTQ+ de 16 universidades ecuatorianas; análisis de datos de una encuesta. | El 45,6 % manifestó haber experimentado alguna forma de violencia basada en género. Se identificaron consecuencias emocionales y académicas. | Analiza experiencias de victimización y sus consecuencias, en lugar de las actitudes declaradas según el avance académico. |
 
 : Comparación de antecedentes empíricos relacionados con la investigación. {#tbl-antecedentes-empiricos}
 
 *Nota.* Elaboración propia a partir de la literatura revisada.
 
-La comparación permite identificar que las investigaciones anteriores utilizan diferentes instrumentos y dimensiones para estudiar la violencia basada en género. Algunos antecedentes consideran características académicas, mientras que otros incorporan factores psicológicos, sociales y experiencias de victimización. Estas diferencias deben tenerse en cuenta al comparar sus resultados con los obtenidos en la Universidad Nacional de Loja.
+La comparación evidencia que las investigaciones anteriores utilizan diferentes metodologías e instrumentos para estudiar la violencia basada en género. Algunos antecedentes examinan las características académicas de los estudiantes, mientras que otros incorporan factores psicológicos, roles de género y experiencias de victimización. En particular, el estudio de @G_ner_2026 constituye un antecedente cercano a la pregunta de investigación, debido a que considera el nivel académico dentro del análisis de las creencias sobre la violencia en el noviazgo.
 
+Sin embargo, estas investigaciones no utilizan necesariamente el mismo indicador ni estudian poblaciones equivalentes. En este sentido, el presente trabajo aporta evidencia contextualizada sobre la asociación entre el nivel de avance académico y las actitudes declaradas frente a la violencia basada en género en los estudiantes encuestados de la Universidad Nacional de Loja, sin establecer relaciones causales ni generalizar los resultados a toda la población universitaria.
 ## Diferenciación conceptual
 
 Para interpretar adecuadamente los antecedentes y los resultados de la presente investigación, es necesario distinguir cuatro dimensiones relacionadas con la violencia basada en género:
@@ -64,19 +65,23 @@ Estas dimensiones no son equivalentes. Una persona puede expresar una actitud co
 
 ## Vacío de investigación
 
-Los antecedentes revisados muestran que las actitudes frente a la violencia basada en género han sido estudiadas considerando los roles de género, la autoestima, las creencias sociales y diferentes características individuales [@art01; @art19; @art39; @art40]. Asimismo, existen investigaciones que incorporan el nivel académico dentro del análisis de las percepciones estudiantiles [@G_ner_2026].
+Los antecedentes revisados muestran que las actitudes frente a la violencia basada en género han sido estudiadas considerando los roles de género, la autoestima, las creencias sociales y diferentes características individuales [@art01; @art19; @art39; @art40]. Asimismo, @G_ner_2026 incorporan el nivel académico en el análisis de la aceptación de mitos sobre la violencia en el noviazgo, constituyendo un antecedente cercano a la pregunta de la presente investigación.
 
-Sin embargo, las diferencias entre los contextos universitarios, las poblaciones y los instrumentos de medición limitan la posibilidad de trasladar directamente estos resultados a la Universidad Nacional de Loja. Por ello, resulta pertinente examinar específicamente si las respuestas declaradas frente a la violencia basada en género presentan diferencias entre estudiantes de nivel inicial, intermedio y final de formación.
+En el contexto ecuatoriano, los estudios revisados han abordado la validación de instrumentos para medir la violencia en el noviazgo y las experiencias de victimización en estudiantes universitarios [@art45; @art16]. Sin embargo, estos enfoques presentan diferencias respecto a la medición de las actitudes declaradas frente a la violencia basada en género según el nivel de avance académico.
 
-El vacío que aborda la presente investigación es de carácter contextual y empírico. No se pretende afirmar que el avance académico no haya sido estudiado anteriormente, sino aportar evidencia específica sobre esta relación dentro de la población universitaria encuestada.
+Las diferencias entre las poblaciones, los contextos universitarios y los instrumentos de medición limitan la posibilidad de trasladar directamente los resultados de estas investigaciones a la Universidad Nacional de Loja. Por ello, resulta pertinente examinar si las respuestas declaradas frente a la violencia basada en género presentan diferencias entre estudiantes de nivel inicial, intermedio y final de formación.
+
+El vacío que aborda la presente investigación es de carácter contextual y empírico. No se pretende afirmar que el avance académico no haya sido estudiado anteriormente, sino aportar evidencia específica sobre su asociación con las actitudes declaradas frente a la violencia basada en género en los estudiantes encuestados de la Universidad Nacional de Loja.
 
 ## Contribución científica y alcance del estudio
 
-La principal contribución de la investigación consiste en examinar la asociación entre el nivel de avance académico y las respuestas declaradas frente a la afirmación de que la violencia basada en género es inaceptable, utilizando información de estudiantes de la Universidad Nacional de Loja.
+La principal contribución de la investigación consiste en aportar evidencia empírica sobre la asociación entre el nivel de avance académico y las respuestas declaradas frente a la afirmación «La violencia basada en género es inaceptable», utilizando información de estudiantes de la Universidad Nacional de Loja.
+
+A diferencia de los antecedentes que emplean escalas multidimensionales, analizan experiencias de victimización o consideran factores psicológicos, el presente estudio se concentra en un indicador específico de actitud declarada. Esta delimitación permite responder a la pregunta de investigación, aunque no representa una medición integral de las actitudes frente a todas las manifestaciones de violencia basada en género.
 
 Los resultados descriptivos muestran una concentración de respuestas en la categoría 5. Sin embargo, su significado específico debe confirmarse mediante las etiquetas originales del cuestionario. Por tanto, esta concentración no puede interpretarse directamente como el máximo grado de rechazo hacia la violencia.
 
-Los resultados de la prueba de chi-cuadrado, presentados en el capítulo de evidencia empírica, no proporcionan evidencia estadística suficiente para rechazar la hipótesis de independencia entre el nivel académico y las respuestas analizadas. Asimismo, el coeficiente V de Cramér indica que la magnitud de la asociación observada es muy débil. Esto no demuestra que ambas variables sean independientes ni que la formación universitaria carezca de importancia.
+Los resultados de la prueba de chi-cuadrado, presentados en el capítulo de evidencia empírica, no proporcionan evidencia estadística suficiente para rechazar la hipótesis de independencia entre el nivel académico y las respuestas analizadas. Asimismo, el coeficiente V de Cramér indica que la magnitud de la asociación observada es muy débil. Estos resultados constituyen un aporte empírico al conocimiento del contexto universitario estudiado, pero no demuestran que ambas variables sean independientes ni que la formación universitaria carezca de importancia.
 
 El análisis complementario de Spearman permite explorar una posible relación monotónica entre las categorías numéricas. No obstante, su interpretación es provisional hasta confirmar el orden y significado de las categorías originales del cuestionario.
 
