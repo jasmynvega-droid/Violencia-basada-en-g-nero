@@ -7,6 +7,7 @@
 library(haven)
 library(dplyr)
 library(ggplot2)
+library(knitr)
 
 # Cargar y validar la base de datos
 source("scripts/cargar_datos.R")
@@ -53,33 +54,61 @@ evidencia_asociacion <- function(p) {
   }
 }
 
+# Función para calcular el V de Cramér
+calcular_v_cramer <- function(tabla) {
+  chi <- suppressWarnings(
+    chisq.test(tabla, correct = FALSE)
+  )
+
+  sqrt(
+    as.numeric(chi$statistic) /
+      (sum(tabla) *
+         min(nrow(tabla) - 1,
+             ncol(tabla) - 1))
+  )
+}
+
+# Función para verificar frecuencias esperadas
+verificar_esperadas <- function(prueba) {
+  data.frame(
+    Frecuencia_minima = min(prueba$expected),
+    Celdas_menores_5 = sum(prueba$expected < 5),
+    Porcentaje_menores_5 = mean(prueba$expected < 5) * 100,
+    Celdas_menores_1 = sum(prueba$expected < 1)
+  )
+}
+
 # Preparar la muestra del análisis general
 datos_empiricos <- base %>%
   transmute(
     Nivel = haven::as_factor(NIVEL_SEMSTRE),
     Actitud = factor(as.numeric(VBG_INACEPT_B1_5))
   ) %>%
-  filter(!is.na(Nivel), !is.na(Actitud))
+  filter(!is.na(Nivel), !is.na(Actitud)) %>%
+  droplevels()
 ```
 
 ## Objetivo del análisis
 
-El presente análisis empírico tiene como finalidad examinar la asociación entre el nivel de avance académico y las actitudes frente a la violencia basada en género en los estudiantes de la Universidad Nacional de Loja. Para ello, se utiliza la información obtenida mediante la encuesta estudiantil, considerando la percepción sobre si la violencia basada en género es inaceptable y el nivel académico de los encuestados. A través de herramientas estadísticas se busca identificar si existen diferencias significativas entre los grupos estudiados, complementando los resultados descriptivos presentados en los diagnósticos sectorial y territorial.
+El presente análisis empírico tiene como finalidad examinar la asociación entre el nivel de avance académico y las actitudes frente a la violencia basada en género en los estudiantes de la Universidad Nacional de Loja. Para ello, se utiliza la información obtenida mediante la encuesta estudiantil, considerando las respuestas ante la afirmación «La violencia basada en género es inaceptable» y el nivel académico de los encuestados.
+
+A través de herramientas estadísticas se busca identificar posibles asociaciones entre las variables, complementando los resultados descriptivos presentados en los diagnósticos sectorial y territorial. Adicionalmente, se examinan las asociaciones según el sexo y la zona de origen de los estudiantes.
 
 ## Muestra de análisis
 
-La base de datos utilizada contiene `r formato_numero(nrow(base))` registros de estudiantes de la Universidad Nacional de Loja. Para el análisis empírico se consideran las `r formato_numero(nrow(datos_empiricos))` observaciones que presentan información válida tanto en la variable de actitudes frente a la violencia basada en género como en el nivel de avance académico. Esta selección permite realizar comparaciones entre los estudiantes de nivel inicial, intermedio y final, evitando que los valores faltantes afecten los cálculos estadísticos.
+La base de datos utilizada contiene `r formato_numero(nrow(base))` registros de estudiantes de la Universidad Nacional de Loja. Para el análisis principal se consideran las `r formato_numero(nrow(datos_empiricos))` observaciones que presentan información válida tanto en la variable de actitudes frente a la violencia basada en género como en el nivel de avance académico.
 
-***Hipótesis nula (H₀):*** El nivel de avance académico y las actitudes frente a la violencia basada en género son independientes.
+La selección de observaciones corresponde a un análisis de casos completos, que permite realizar comparaciones entre los estudiantes de nivel inicial, intermedio y final. Sin embargo, la exclusión de registros incompletos no garantiza la ausencia de sesgos asociados con los valores faltantes.
 
-***Hipótesis alternativa (H₁):*** Existe una asociación entre el nivel de avance académico y las actitudes frente a la violencia basada en género.
+***Hipótesis nula (H₀):*** El nivel de avance académico y las respuestas frente a la violencia basada en género son independientes.
+
+***Hipótesis alternativa (H₁):*** Existe una asociación entre el nivel de avance académico y las respuestas frente a la violencia basada en género.
 
 ## Asociación general
 
 ```{r}
 #| label: asociacion-general
-#| echo: false
-#| results: hide
+#| include: false
 
 tabla <- table(
   datos_empiricos$Nivel,
@@ -88,30 +117,63 @@ tabla <- table(
 
 prueba <- chisq.test(tabla)
 
-cat("Observaciones válidas:", nrow(datos_empiricos), "\n")
-print(prueba)
-print(prueba$expected)
+supuestos_nivel <- verificar_esperadas(prueba)
+
+V_cramer <- calcular_v_cramer(tabla)
 ```
 
-Para examinar la relación entre el nivel de avance académico y las actitudes frente a la violencia basada en género, se aplicó la prueba chi-cuadrado de independencia, utilizando `r formato_numero(nrow(datos_empiricos))` observaciones válidas de estudiantes de la Universidad Nacional de Loja. Los resultados muestran un estadístico chi-cuadrado de `r formato_decimal(prueba$statistic, 3)`, con `r as.numeric(prueba$parameter)` grados de libertad y un valor p de `r formato_decimal(prueba$p.value, 4)`. Considerando el nivel de significancia del `r alfa * 100` %, `r decision_hipotesis(prueba$p.value)` la hipótesis nula de independencia entre las variables. Por lo tanto, `r evidencia_asociacion(prueba$p.value)` de una asociación entre el nivel académico y las respuestas sobre la inaceptabilidad de la violencia basada en género. `r if (prueba$p.value > alfa) "Esto sugiere que las diferencias observadas entre estudiantes de nivel inicial, intermedio y final podrían responder a variaciones muestrales y no necesariamente a una relación sistemática entre ambas variables." else "Esto indica que existen diferencias estadísticamente significativas en la distribución de las respuestas entre los niveles académicos, sin que ello implique una relación de causalidad."`
+Para examinar la relación entre el nivel de avance académico y las actitudes frente a la violencia basada en género, se aplicó la prueba chi-cuadrado de independencia, utilizando `r formato_numero(sum(tabla))` observaciones válidas.
+
+### Tabla de contingencia
+
+```{r}
+#| label: tbl-contingencia-nivel
+#| tbl-cap: "Frecuencias observadas según nivel académico y códigos de respuesta"
+#| echo: false
+
+knitr::kable(
+  as.matrix(tabla),
+  booktabs = TRUE,
+  align = "c"
+)
+```
+
+La tabla de contingencia presenta la distribución de las respuestas según el nivel de avance académico. Se mantienen los códigos originales del 1 al 5, debido a que las etiquetas descriptivas de las categorías se encuentran pendientes de confirmación mediante el cuestionario original.
+
+### Verificación de las frecuencias esperadas
+
+```{r}
+#| label: tbl-esperadas-nivel
+#| tbl-cap: "Frecuencias esperadas bajo la hipótesis de independencia"
+#| echo: false
+
+knitr::kable(
+  round(prueba$expected, 2),
+  booktabs = TRUE,
+  align = "c",
+  digits = 2
+)
+```
+
+Para comprobar la pertinencia de la aproximación del chi-cuadrado de Pearson, se revisaron las frecuencias esperadas de la tabla de contingencia. Como criterio habitual, ninguna frecuencia esperada debe ser inferior a uno y no más del 20 % de las celdas debe presentar frecuencias esperadas inferiores a cinco.
+
+La frecuencia esperada mínima fue de `r formato_decimal(supuestos_nivel$Frecuencia_minima, 2)`, mientras que el porcentaje de celdas con frecuencias esperadas inferiores a cinco fue de `r formato_decimal(supuestos_nivel$Porcentaje_menores_5, 2)` %. Por tanto, se cumple el criterio de frecuencias esperadas para utilizar la aproximación del chi-cuadrado de Pearson.
+
+No obstante, la independencia de las observaciones debe verificarse mediante la documentación del diseño de la encuesta y del procedimiento de selección de los participantes.
+
+### Resultados de la prueba chi-cuadrado
+
+Los resultados muestran un estadístico chi-cuadrado de `r formato_decimal(prueba$statistic, 3)`, con `r as.numeric(prueba$parameter)` grados de libertad y un valor p de `r formato_decimal(prueba$p.value, 4)`.
+
+Considerando el nivel de significancia del `r alfa * 100` %, `r decision_hipotesis(prueba$p.value)` la hipótesis nula de independencia. Por lo tanto, `r evidencia_asociacion(prueba$p.value)` de una asociación general entre el nivel académico y las respuestas sobre la inaceptabilidad de la violencia basada en género.
+
+Este resultado no demuestra que ambas variables sean necesariamente independientes, sino que la información disponible y el procedimiento estadístico empleado no proporcionan evidencia suficiente para rechazar la hipótesis nula.
 
 ## Intensidad de la asociación
 
-```{r}
-#| label: intensidad-asociacion
-#| echo: false
-#| results: hide
+El coeficiente V de Cramér presenta un valor aproximado de `r formato_decimal(V_cramer, 4)`, en una escala comprendida entre cero y uno. Cuanto más cercano a cero sea este coeficiente, menor será la intensidad de la asociación observada entre las variables.
 
-chi2 <- as.numeric(prueba$statistic)
-n <- sum(tabla)
-k <- min(nrow(tabla), ncol(tabla))
-
-V_cramer <- sqrt(chi2 / (n * (k - 1)))
-
-cat("V de Cramér:", round(V_cramer, 4))
-```
-
-El coeficiente V de Cramér presenta un valor aproximado de `r formato_decimal(V_cramer, 4)`, en una escala comprendida entre cero y uno. Cuanto más cercano a cero sea este coeficiente, menor será la intensidad de la asociación entre el nivel académico y las actitudes frente a la violencia basada en género. Este resultado complementa la prueba chi-cuadrado y permite valorar la magnitud de las diferencias entre los niveles académicos. En consecuencia, `r evidencia_asociacion(prueba$p.value)` de una asociación entre el avance en la formación universitaria y las respuestas analizadas, aunque esto no permite descartar la influencia de otros factores personales, sociales o educativos.
+El resultado obtenido refleja una asociación de intensidad muy débil entre el nivel de avance académico y las respuestas frente a la violencia basada en género. Este indicador complementa la prueba chi-cuadrado, debido a que permite examinar la magnitud de la asociación y no únicamente su significancia estadística.
 
 ## Asociación según sexo
 
@@ -124,7 +186,8 @@ datos_sexo <- base %>%
     Sexo = haven::as_factor(SEXO_13),
     Actitud = factor(as.numeric(VBG_INACEPT_B1_5))
   ) %>%
-  filter(!is.na(Sexo), !is.na(Actitud))
+  filter(!is.na(Sexo), !is.na(Actitud)) %>%
+  droplevels()
 
 tabla_sexo <- table(
   datos_sexo$Sexo,
@@ -136,6 +199,8 @@ prueba_sexo <- suppressWarnings(
   chisq.test(tabla_sexo)
 )
 
+supuestos_sexo <- verificar_esperadas(prueba_sexo)
+
 # Simulación de Monte Carlo
 set.seed(123)
 
@@ -144,11 +209,27 @@ prueba_sexo_mc <- chisq.test(
   simulate.p.value = TRUE,
   B = 100000
 )
+
+V_cramer_sexo <- calcular_v_cramer(tabla_sexo)
 ```
 
-Para complementar el análisis empírico, se examinó la asociación entre el sexo de los estudiantes y las actitudes frente a la violencia basada en género. Se utilizaron `r formato_numero(nrow(datos_sexo))` observaciones válidas y se aplicó inicialmente la prueba chi-cuadrado de independencia, obteniendo un estadístico de `r formato_decimal(prueba_sexo$statistic, 4)` con `r as.numeric(prueba_sexo$parameter)` grados de libertad. Debido a la presencia de frecuencias esperadas reducidas en algunas categorías, se consideró necesario utilizar una simulación de Monte Carlo para evaluar la significancia estadística de la asociación. Este procedimiento permite analizar las posibles diferencias entre las respuestas de los estudiantes sin atribuirlas directamente a su sexo.
+Para complementar el análisis empírico, se examinó la asociación entre el sexo de los estudiantes y las respuestas frente a la violencia basada en género. Se utilizaron `r formato_numero(sum(tabla_sexo))` observaciones válidas y se aplicó inicialmente la prueba chi-cuadrado de independencia, obteniendo un estadístico de `r formato_decimal(prueba_sexo$statistic, 4)`.
 
-Mediante la simulación de Monte Carlo se obtuvo un valor p de `r formato_decimal(prueba_sexo_mc$p.value, 4)`. Considerando un nivel de significancia del `r alfa * 100` %, `r decision_hipotesis(prueba_sexo_mc$p.value)` la hipótesis nula de independencia. Por lo tanto, `r evidencia_asociacion(prueba_sexo_mc$p.value)` de una asociación entre el sexo de los estudiantes y sus actitudes frente a la violencia basada en género.
+### Tratamiento de categorías poco frecuentes
+
+La revisión de las frecuencias esperadas permitió identificar que el criterio necesario para utilizar la aproximación habitual del chi-cuadrado no se cumple, debido a la distribución desigual de observaciones entre las categorías de la variable sexo.
+
+Por esta razón, el valor p asintótico no se utilizó como resultado principal para determinar la significancia estadística. En su lugar, se aplicó una simulación de Monte Carlo con 100.000 repeticiones y una semilla fija de 123, con la finalidad de garantizar la reproducibilidad del procedimiento.
+
+Se decidió conservar las categorías originales, evitando eliminar observaciones o agrupar categorías sin una justificación conceptual y metodológica. Por motivos de confidencialidad, no se presentan las frecuencias desagregadas de las categorías con escasa participación.
+
+### Resultados de la simulación de Monte Carlo
+
+Mediante la simulación de Monte Carlo se obtuvo un valor p de `r formato_decimal(prueba_sexo_mc$p.value, 4)`. Considerando un nivel de significancia del `r alfa * 100` %, `r decision_hipotesis(prueba_sexo_mc$p.value)` la hipótesis nula de independencia.
+
+Por tanto, `r evidencia_asociacion(prueba_sexo_mc$p.value)` de una asociación entre el sexo de los estudiantes y las respuestas frente a la violencia basada en género.
+
+Asimismo, el coeficiente V de Cramér fue de `r formato_decimal(V_cramer_sexo, 4)`, lo que refleja una asociación observada de intensidad muy débil. La simulación permite abordar el problema de las frecuencias esperadas pequeñas, pero no sustituye la verificación de la independencia de las observaciones.
 
 ## Asociación según zona de origen
 
@@ -161,7 +242,8 @@ datos_zona <- base %>%
     Zona = haven::as_factor(ZONA_ORIG_19),
     Actitud = factor(as.numeric(VBG_INACEPT_B1_5))
   ) %>%
-  filter(!is.na(Zona), !is.na(Actitud))
+  filter(!is.na(Zona), !is.na(Actitud)) %>%
+  droplevels()
 
 tabla_zona <- table(
   datos_zona$Zona,
@@ -169,20 +251,166 @@ tabla_zona <- table(
 )
 
 prueba_zona <- chisq.test(tabla_zona)
+
+supuestos_zona <- verificar_esperadas(prueba_zona)
+
+V_cramer_zona <- calcular_v_cramer(tabla_zona)
 ```
 
-Con el propósito de incorporar la dimensión territorial en el análisis empírico, se examinó la asociación entre la zona de origen de los estudiantes y sus actitudes frente a la violencia basada en género, considerando `r formato_numero(nrow(datos_zona))` observaciones válidas. Para ello, se aplicó la prueba chi-cuadrado de independencia, obteniendo un estadístico de `r formato_decimal(prueba_zona$statistic, 4)` con `r as.numeric(prueba_zona$parameter)` grados de libertad y un valor p de `r formato_decimal(prueba_zona$p.value, 4)`. Considerando el nivel de significancia del `r alfa * 100` %, `r decision_hipotesis(prueba_zona$p.value)` la hipótesis nula de independencia entre las variables. Por lo tanto, `r evidencia_asociacion(prueba_zona$p.value)` de diferencias en la distribución de las respuestas entre estudiantes provenientes de zonas urbanas y rurales. `r if (prueba_zona$p.value > alfa) "Esto sugiere que, dentro de la muestra analizada, la zona de origen no presenta una asociación estadísticamente significativa con las actitudes frente a la violencia basada en género, aunque no se descarta la posible influencia de otros factores sociales, culturales o educativos." else "Esto indica que la distribución de las respuestas presenta diferencias estadísticamente significativas según la zona de origen, aunque no permite establecer una relación causal."`
+Con el propósito de incorporar la dimensión territorial en el análisis empírico, se examinó la asociación entre la zona de origen de los estudiantes y sus respuestas frente a la violencia basada en género, considerando `r formato_numero(sum(tabla_zona))` observaciones válidas.
+
+La frecuencia esperada mínima fue de `r formato_decimal(supuestos_zona$Frecuencia_minima, 2)` y el porcentaje de celdas con frecuencias esperadas inferiores a cinco fue de `r formato_decimal(supuestos_zona$Porcentaje_menores_5, 2)` %. Estos resultados permiten utilizar la aproximación del chi-cuadrado de Pearson en cuanto al criterio de frecuencias esperadas.
+
+La prueba presentó un estadístico chi-cuadrado de `r formato_decimal(prueba_zona$statistic, 4)`, con `r as.numeric(prueba_zona$parameter)` grados de libertad y un valor p de `r formato_decimal(prueba_zona$p.value, 4)`.
+
+Considerando el nivel de significancia del `r alfa * 100` %, `r decision_hipotesis(prueba_zona$p.value)` la hipótesis nula de independencia. Por tanto, `r evidencia_asociacion(prueba_zona$p.value)` de diferencias en la distribución de las respuestas entre estudiantes provenientes de zonas urbanas y rurales.
+
+Por otra parte, el coeficiente V de Cramér presentó un valor de `r formato_decimal(V_cramer_zona, 4)`, lo que indica una asociación observada de intensidad muy débil.
+
+## Comparación de los resultados estadísticos
+
+```{r}
+#| label: tbl-resultados-asociacion
+#| tbl-cap: "Resultados de las pruebas de asociación"
+#| echo: false
+
+resultados_asociacion <- data.frame(
+  Variable = c(
+    "Nivel académico",
+    "Sexo",
+    "Zona de origen"
+  ),
+  N = c(
+    sum(tabla),
+    sum(tabla_sexo),
+    sum(tabla_zona)
+  ),
+  Chi_cuadrado = c(
+    as.numeric(prueba$statistic),
+    as.numeric(prueba_sexo_mc$statistic),
+    as.numeric(prueba_zona$statistic)
+  ),
+  Valor_p = c(
+    prueba$p.value,
+    prueba_sexo_mc$p.value,
+    prueba_zona$p.value
+  ),
+  V_Cramer = c(
+    V_cramer,
+    V_cramer_sexo,
+    V_cramer_zona
+  ),
+  Metodo = c(
+    "Pearson",
+    "Monte Carlo",
+    "Pearson"
+  )
+)
+
+knitr::kable(
+  resultados_asociacion,
+  col.names = c(
+    "Variable",
+    "N",
+    "Chi-cuadrado",
+    "Valor p",
+    "V de Cramér",
+    "Método"
+  ),
+  digits = 4,
+  booktabs = TRUE
+)
+```
+
+La comparación de los resultados permite observar que las tres asociaciones analizadas presentan valores p superiores al nivel de significancia establecido. Por tanto, las pruebas realizadas no proporcionan evidencia estadística suficiente para rechazar las respectivas hipótesis nulas de independencia.
+
+Los coeficientes V de Cramér muestran asociaciones observadas de intensidad muy débil. Sin embargo, estos resultados no permiten afirmar que las características académicas, sociodemográficas y territoriales carezcan completamente de relación con las actitudes frente a la violencia basada en género.
+
+## Análisis complementario de la naturaleza ordinal
+
+```{r}
+#| label: analisis-spearman
+#| include: false
+
+datos_ordinales <- base %>%
+  transmute(
+    Nivel = as.numeric(NIVEL_SEMSTRE),
+    Actitud = as.numeric(VBG_INACEPT_B1_5)
+  ) %>%
+  filter(
+    !is.na(Nivel),
+    !is.na(Actitud)
+  )
+
+prueba_spearman <- cor.test(
+  datos_ordinales$Nivel,
+  datos_ordinales$Actitud,
+  method = "spearman",
+  exact = FALSE
+)
+```
+
+La prueba chi-cuadrado permite examinar la asociación general entre variables categóricas, pero no considera directamente el orden de sus categorías. Por esta razón, se realizó un análisis exploratorio mediante el coeficiente de correlación de Spearman, considerando provisionalmente el orden numérico de los códigos del nivel académico y de las respuestas frente a la violencia basada en género.
+
+Este análisis permite examinar si existe una tendencia monotónica entre ambas variables. Debido a que los códigos presentan valores repetidos, se utilizó la aproximación del valor p mediante la opción exact = FALSE.
+
+```{r}
+#| label: tbl-spearman
+#| tbl-cap: "Análisis exploratorio mediante la correlación de Spearman"
+#| echo: false
+
+resultados_spearman <- data.frame(
+  Indicador = c(
+    "Observaciones válidas",
+    "Coeficiente rho de Spearman",
+    "Valor p",
+    "Nivel de significancia"
+  ),
+  Resultado = c(
+    formato_numero(nrow(datos_ordinales)),
+    formato_decimal(prueba_spearman$estimate, 4),
+    formato_decimal(prueba_spearman$p.value, 5),
+    formato_decimal(alfa, 2)
+  )
+)
+
+knitr::kable(
+  resultados_spearman,
+  booktabs = TRUE,
+  align = c("l", "c")
+)
+```
+
+Los resultados muestran un coeficiente de correlación de Spearman de `r formato_decimal(prueba_spearman$estimate, 4)` y un valor p de `r formato_decimal(prueba_spearman$p.value, 5)`. Considerando el nivel de significancia del `r alfa * 100` %, se identifica una correlación positiva estadísticamente significativa, aunque de intensidad muy débil, bajo el orden numérico utilizado.
+
+La diferencia respecto a la prueba chi-cuadrado no representa necesariamente una contradicción, puesto que ambas pruebas examinan aspectos distintos de la asociación. Mientras el chi-cuadrado evalúa diferencias generales en la distribución de las categorías, Spearman examina una posible tendencia monotónica.
+
+Sin embargo, este resultado debe interpretarse de manera exploratoria, debido a que las etiquetas y el sentido de las categorías de respuesta se encuentran pendientes de confirmación mediante el cuestionario original. Por tanto, todavía no es posible afirmar que el avance académico esté relacionado con un mayor rechazo hacia la violencia basada en género.
+
+Además, la significancia estadística obtenida no implica que la correlación tenga una magnitud relevante desde el punto de vista práctico. El resultado complementario no sustituye la prueba principal ni constituye evidencia de una relación causal.
 
 ## Limitaciones
 
-Los resultados obtenidos deben interpretarse considerando algunas limitaciones metodológicas. En primer lugar, la información corresponde a una encuesta aplicada a estudiantes de la Universidad Nacional de Loja, por lo que las asociaciones identificadas no permiten establecer relaciones de causalidad. Asimismo, las actitudes frente a la violencia basada en género se analizan a partir de respuestas declaradas por los encuestados, las cuales pueden estar influenciadas por factores personales y sociales. Por otra parte, la distribución desigual de observaciones entre determinadas categorías puede afectar la precisión de las pruebas estadísticas. Finalmente, los resultados reflejan las características de la población estudiantil encuestada y no necesariamente representan las percepciones de estudiantes de otras instituciones de educación superior.
+Los resultados obtenidos deben interpretarse considerando las características y limitaciones metodológicas de la información disponible.
+
+En primer lugar, la investigación utiliza datos de corte transversal, por lo que no es posible determinar si las actitudes de los estudiantes cambian como consecuencia de su avance académico. Las asociaciones identificadas corresponden a comparaciones entre grupos de estudiantes y no al seguimiento de los mismos individuos a lo largo del tiempo.
+
+En segundo lugar, las actitudes frente a la violencia basada en género se analizan mediante un único ítem del cuestionario. Este indicador representa una aproximación a las respuestas declaradas, pero no permite evaluar todas las dimensiones de las actitudes ni los comportamientos reales de los participantes. Asimismo, las respuestas pueden estar condicionadas por la deseabilidad social.
+
+Otra limitación corresponde a la ausencia de documentación suficiente sobre el procedimiento de muestreo y la selección de los participantes. Esta situación impide garantizar la representatividad de la muestra y verificar completamente la independencia de las observaciones.
+
+Por otra parte, la distribución desigual de observaciones entre determinadas categorías puede afectar la precisión de las pruebas estadísticas. En la asociación según sexo se utilizó la simulación de Monte Carlo para abordar el problema de las frecuencias esperadas pequeñas, conservando las categorías originales.
+
+Finalmente, el análisis ordinal se considera exploratorio, debido a que todavía deben confirmarse las etiquetas originales de las categorías de respuesta. Su significancia estadística debe interpretarse con cautela, considerando que constituye una comprobación complementaria y que no se realizó un ajuste por comparaciones múltiples.
 
 ## Interpretación general
 
-El análisis empírico tiene como finalidad determinar si existe una asociación estadísticamente significativa entre el nivel de avance académico y las actitudes frente a la violencia basada en género en los estudiantes de la Universidad Nacional de Loja. Para ello, se consideran las respuestas de `r formato_numero(nrow(datos_empiricos))` estudiantes con información disponible en ambas variables y se emplea la prueba de independencia chi-cuadrado, complementada con el coeficiente V de Cramér para evaluar la intensidad de la asociación.
+El análisis empírico permitió examinar la asociación entre el nivel de avance académico y las respuestas frente a la violencia basada en género en los estudiantes encuestados de la Universidad Nacional de Loja.
 
-Los resultados muestran un valor p de `r formato_decimal(prueba$p.value, 4)`, frente al nivel de significancia establecido de `r formato_decimal(alfa, 2)`. Por tanto, `r decision_hipotesis(prueba$p.value)` la hipótesis nula de independencia entre las variables, lo que indica que `r evidencia_asociacion(prueba$p.value)` de diferencias en las actitudes frente a la violencia basada en género según el nivel de avance académico.
+La prueba chi-cuadrado presentó un valor p de `r formato_decimal(prueba$p.value, 4)`, superior al nivel de significancia establecido. Por tanto, no se obtuvo evidencia estadística suficiente para afirmar que la distribución de las respuestas difiere de manera general entre los niveles académicos. Asimismo, el coeficiente V de Cramér de `r formato_decimal(V_cramer, 4)` refleja una asociación observada de intensidad muy débil.
 
-Asimismo, el coeficiente V de Cramér presenta un valor de `r formato_decimal(V_cramer, 4)`. Este resultado complementa la prueba de chi-cuadrado y permite evaluar la intensidad de la asociación entre las variables analizadas.
+Las asociaciones según sexo y zona de origen tampoco presentaron significancia estadística al nivel del 5 %. Sin embargo, estos resultados no demuestran que las variables sean completamente independientes ni descartan la posible influencia de otros factores personales, sociales o educativos.
 
-`r if (prueba$p.value > alfa) "En consecuencia, los resultados no respaldan la existencia de una asociación estadísticamente significativa entre el avance académico y las actitudes frente a la violencia basada en género en la muestra estudiada. Sin embargo, esto no significa que ambas variables sean necesariamente independientes en toda la población universitaria, sino que, con la información y los procedimientos utilizados, no se obtuvo evidencia suficiente para establecer dicha asociación." else "En consecuencia, los resultados respaldan la existencia de una asociación estadísticamente significativa entre el avance académico y las actitudes frente a la violencia basada en género en la muestra estudiada. Sin embargo, esta asociación no permite establecer una relación de causalidad entre ambas variables."`
+De manera complementaria, la correlación de Spearman permitió identificar una tendencia positiva de intensidad muy débil entre los códigos del nivel académico y los códigos de respuesta, con un coeficiente de `r formato_decimal(prueba_spearman$estimate, 4)` y un valor p de `r formato_decimal(prueba_spearman$p.value, 5)`. Aunque este resultado presenta significancia estadística, su interpretación sustantiva depende de la confirmación del orden y significado de las categorías originales.
+
+En conjunto, los resultados muestran que las asociaciones observadas tienen una magnitud reducida. La evidencia disponible no permite afirmar que el avance académico genere cambios en las actitudes frente a la violencia basada en género. Por ello, las conclusiones deben limitarse a los estudiantes encuestados y considerar las restricciones del diseño transversal, la medición mediante un único ítem y la información disponible sobre el procedimiento de muestreo.
