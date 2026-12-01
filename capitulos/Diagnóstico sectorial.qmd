@@ -1,17 +1,5 @@
 # Diagnóstico sectorial
 
-## Caracterización de la población encuestada
-
-El diagnóstico sectorial tiene como finalidad describir las principales características sociodemográficas y académicas de las personas encuestadas en la Universidad Nacional de Loja, así como examinar sus percepciones frente a la violencia basada en género. Para ello, se utiliza una base de datos que contiene 1.452 registros y 122 variables, de las cuales se seleccionaron aquellas relacionadas con el sexo, la edad, la situación laboral, la clase social, la facultad, el nivel de avance académico y las actitudes frente a la violencia basada en género.
-
-A partir de esta información, se realiza un análisis descriptivo mediante tablas de frecuencias, porcentajes y representaciones gráficas, con el propósito de identificar las características predominantes de la población encuestada y explorar posibles diferencias en sus percepciones. Este diagnóstico constituye una base para comprender cómo se distribuyen las actitudes frente a la violencia basada en género entre los distintos grupos de estudiantes, sin establecer relaciones de causalidad.
-
-## Distribución de la población encuestada por sexo y edad
-
-El análisis de las características sociodemográficas de la población encuestada permite conocer la composición de los participantes y establecer un contexto para el estudio de las actitudes frente a la violencia basada en género. En este sentido, se consideran dos variables fundamentales: el sexo y la edad, debido a que ambas permiten identificar diferencias en la estructura de la población universitaria y posteriormente explorar posibles variaciones en las percepciones de los estudiantes.
-
-A partir de la información recopilada en la Universidad Nacional de Loja, se examina la distribución de los participantes según el sexo declarado y los grupos de edad. Para ello, se utilizan frecuencias absolutas y relativas, acompañadas de representaciones gráficas que facilitan la interpretación de los resultados.
-
 ```{r}
 #| label: setup-diagnostico
 #| include: false
@@ -23,11 +11,36 @@ library(ggplot2)
 library(knitr)
 library(kableExtra)
 
-# Cargar la base de datos
-ruta <- "C:/Users/Leander Gualan/OneDrive/Desktop/Git_hub/Violencia basada en género/datos/originales/V9_VBG_IES_5_UNL.sav"
+# Cargar y validar la base de datos
+source("scripts/cargar_datos.R")
 
-base <- read_sav(ruta)
+# Formato de porcentajes para la narrativa
+porcentaje_texto <- function(x, digitos = 2) {
+  formatC(x, format = "f", digits = digitos, decimal.mark = ",")
+}
+
+# Buscar porcentajes por categoría, sin depender del orden de las filas
+porcentaje_categoria <- function(tabla, columna, patron, digitos = 2) {
+  etiquetas <- trimws(as.character(tabla[[columna]]))
+  indices <- grep(patron, etiquetas, ignore.case = TRUE)
+  if (length(indices) != 1L) {
+    stop(paste("Categoría no identificada de forma única:", columna, patron))
+  }
+  porcentaje_texto(tabla$Porcentaje[indices], digitos)
+}
 ```
+
+## Caracterización de la población encuestada
+
+El diagnóstico sectorial tiene como finalidad describir las principales características sociodemográficas y académicas de las personas encuestadas en la Universidad Nacional de Loja, así como examinar sus percepciones frente a la violencia basada en género. Para ello, se utiliza una base de datos que contiene `r formato_numero(nrow(base))` registros y `r formato_numero(ncol(base))` variables, de las cuales se seleccionaron aquellas relacionadas con el sexo, la edad, la situación laboral, la clase social, la facultad, el nivel de avance académico y las actitudes frente a la violencia basada en género.
+
+A partir de esta información, se realiza un análisis descriptivo mediante tablas de frecuencias, porcentajes y representaciones gráficas, con el propósito de identificar las características predominantes de la población encuestada y explorar posibles diferencias en sus percepciones. Este diagnóstico constituye una base para comprender cómo se distribuyen las actitudes frente a la violencia basada en género entre los distintos grupos de estudiantes, sin establecer relaciones de causalidad.
+
+## Distribución de la población encuestada por sexo y edad
+
+El análisis de las características sociodemográficas de la población encuestada permite conocer la composición de los participantes y establecer un contexto para el estudio de las actitudes frente a la violencia basada en género. En este sentido, se consideran dos variables fundamentales: el sexo y la edad, debido a que ambas permiten identificar diferencias en la estructura de la población universitaria y posteriormente explorar posibles variaciones en las percepciones de los estudiantes.
+
+A partir de la información recopilada en la Universidad Nacional de Loja, se examina la distribución de los participantes según el sexo declarado y los grupos de edad. Para ello, se utilizan frecuencias absolutas y relativas, acompañadas de representaciones gráficas que facilitan la interpretación de los resultados.
 
 ```{r}
 #| label: datos-edad
@@ -112,7 +125,7 @@ ggplot(tabla_sexo, aes(x = Sexo, y = Porcentaje, fill = Sexo)) +
   )
 ```
 
-Los resultados muestran una mayor participación de mujeres (64,74 %), seguidas de los hombres (35,19 %) y las personas intersexuales (0,07 %). Esta diferencia evidencia una mayor representación femenina en la muestra, aspecto importante al analizar las percepciones sobre la violencia basada en género, aunque no permite establecer diferencias en las actitudes de rechazo sin comparar las respuestas de cada grupo.
+Los resultados muestran una mayor participación de mujeres (`r porcentaje_categoria(tabla_sexo, "Sexo", "^(mujer(es)?|femenino)$", 2)` %), seguidas de los hombres (`r porcentaje_categoria(tabla_sexo, "Sexo", "^(hombre(s)?|masculino)$", 2)` %) y las personas intersexuales (`r porcentaje_categoria(tabla_sexo, "Sexo", "^intersex", 2)` %). Esta diferencia evidencia una mayor representación femenina en la muestra, aspecto importante al analizar las percepciones sobre la violencia basada en género, aunque no permite establecer diferencias en las actitudes de rechazo sin comparar las respuestas de cada grupo.
 
 ```{r}
 #| label: fig-grupos-edad
@@ -147,7 +160,7 @@ ggplot(tabla_edad,
   )
 ```
 
-Los resultados muestran que la mayor proporción de encuestados se concentra entre los 21 y 23 años (38,57 %), seguida del grupo de 18 a 20 años (24,38 %) y de 27 años o más (22,59 %). En menor proporción se encuentran los estudiantes de 24 a 26 años (13,02 %) y los menores de 18 años (1,45 %). Esto evidencia que la muestra está conformada principalmente por jóvenes universitarios, aspecto relevante para analizar sus percepciones frente a la violencia basada en género.
+Los resultados muestran que la mayor proporción de encuestados se concentra entre los 21 y 23 años (`r porcentaje_categoria(tabla_edad, "Grupo_edad", "^21 a 23 años$", 2)` %), seguida del grupo de 18 a 20 años (`r porcentaje_categoria(tabla_edad, "Grupo_edad", "^18 a 20 años$", 2)` %) y de 27 años o más (`r porcentaje_categoria(tabla_edad, "Grupo_edad", "^27 años o más$", 2)` %). En menor proporción se encuentran los estudiantes de 24 a 26 años (`r porcentaje_categoria(tabla_edad, "Grupo_edad", "^24 a 26 años$", 2)` %) y los menores de 18 años (`r porcentaje_categoria(tabla_edad, "Grupo_edad", "^Menores de 18 años$", 2)` %). Esto evidencia que la muestra está conformada principalmente por jóvenes universitarios, aspecto relevante para analizar sus percepciones frente a la violencia basada en género.
 
 ## Características académicas de la población encuestada
 
@@ -211,7 +224,7 @@ ggplot(
   theme_minimal()
 ```
 
-Los resultados muestran que la mayor proporción de encuestados pertenece a la facultad FJSA (36,64 %), seguida de FEAC (15,43 %) y UED (14,46 %). Por su parte, FARNR (13,22 %) y FSH (12,40 %) presentan una participación intermedia, mientras que FEIRNNR registra el menor porcentaje (7,85 %). Esta distribución evidencia una participación desigual entre las facultades, aspecto importante al analizar las percepciones sobre la violencia basada en género, debido a que algunas áreas académicas tienen mayor representación en la muestra.
+Los resultados muestran que la mayor proporción de encuestados pertenece a la facultad FJSA (`r porcentaje_categoria(tabla_facultad, "Facultad", "FJSA", 2)` %), seguida de FEAC (`r porcentaje_categoria(tabla_facultad, "Facultad", "FEAC", 2)` %) y UED (`r porcentaje_categoria(tabla_facultad, "Facultad", "UED", 2)` %). Por su parte, FARNR (`r porcentaje_categoria(tabla_facultad, "Facultad", "FARNR", 2)` %) y FSH (`r porcentaje_categoria(tabla_facultad, "Facultad", "FSH", 2)` %) presentan una participación intermedia, mientras que FEIRNNR registra el menor porcentaje (`r porcentaje_categoria(tabla_facultad, "Facultad", "FEIRNNR", 2)` %). Esta distribución evidencia una participación desigual entre las facultades, aspecto importante al analizar las percepciones sobre la violencia basada en género, debido a que algunas áreas académicas tienen mayor representación en la muestra.
 
 ```{r}
 #| label: tbl-nivel-academico
@@ -275,7 +288,7 @@ ggplot(
   theme_minimal()
 ```
 
-Los resultados muestran una distribución relativamente equilibrada de los estudiantes según su nivel de avance académico, con una mayor participación del nivel final (34,81 %), seguido del intermedio (33,56 %) y el inicial (31,62 %). Estas diferencias son reducidas, lo que permite contar con una representación similar de los tres grupos y facilita la comparación de sus percepciones frente a la violencia basada en género a lo largo de su formación universitaria.
+Los resultados muestran una distribución relativamente equilibrada de los estudiantes según su nivel de avance académico, con una mayor participación del nivel final (`r porcentaje_categoria(tabla_nivel, "Nivel", "final", 2)` %), seguido del intermedio (`r porcentaje_categoria(tabla_nivel, "Nivel", "intermedio", 2)` %) y el inicial (`r porcentaje_categoria(tabla_nivel, "Nivel", "inicial", 2)` %). Estas diferencias son reducidas, lo que permite contar con una representación similar de los tres grupos y facilita la comparación de sus percepciones frente a la violencia basada en género a lo largo de su formación universitaria.
 
 ### Condiciones socioeconómicas de la población encuestada
 
@@ -349,7 +362,7 @@ ggplot(
   theme_minimal()
 ```
 
-Los resultados muestran que el 51,17 % de los encuestados se dedica únicamente a estudiar, mientras que el 19,83 % estudia y trabaja para cubrir gastos menores. Por otro lado, el 18,11 % combina sus estudios con el trabajo para financiar su educación y mantener a su familia, y el 10,88 % trabaja para cubrir gastos académicos. Esto evidencia que, aunque predomina la dedicación exclusiva al estudio, una proporción importante de estudiantes enfrenta responsabilidades económicas adicionales, lo que refleja distintas condiciones socioeconómicas dentro de la población universitaria.
+Los resultados muestran que la situación laboral más frecuente es «`r as.character(tabla_laboral$Situacion_laboral[1])`» (`r porcentaje_texto(tabla_laboral$Porcentaje[1])` %), seguida de «`r as.character(tabla_laboral$Situacion_laboral[2])`» (`r porcentaje_texto(tabla_laboral$Porcentaje[2])` %). Las demás situaciones son «`r as.character(tabla_laboral$Situacion_laboral[3])`» (`r porcentaje_texto(tabla_laboral$Porcentaje[3])` %) y «`r as.character(tabla_laboral$Situacion_laboral[4])`» (`r porcentaje_texto(tabla_laboral$Porcentaje[4])` %). Esto evidencia que, aunque predomina la dedicación exclusiva al estudio, una proporción importante de estudiantes enfrenta responsabilidades económicas adicionales, lo que refleja distintas condiciones socioeconómicas dentro de la población universitaria.
 
 ```{r}
 #| label: tbl-clase-social
@@ -419,7 +432,7 @@ ggplot(
   theme_minimal()
 ```
 
-Los resultados muestran que la mayoría de los encuestados se identifica con la clase media (43,53 %), seguida de la clase media-baja (40,77 %). En menor proporción se encuentran quienes se consideran de clase baja (12,67 %) y media-alta (3,03 %). Esto evidencia que predominan los estudiantes que se perciben dentro de los estratos medios y medios-bajos, lo que refleja diferencias en las condiciones socioeconómicas de la población universitaria y constituye un aspecto relevante para analizar sus percepciones frente a la violencia basada en género.
+Los resultados muestran que la mayoría de los encuestados se identifica con la clase media (`r porcentaje_categoria(tabla_clase, "Clase_social", "^(clase )?media$", 2)` %), seguida de la clase media-baja (`r porcentaje_categoria(tabla_clase, "Clase_social", "^(clase )?media[ -]+baja$", 2)` %). En menor proporción se encuentran quienes se consideran de clase baja (`r porcentaje_categoria(tabla_clase, "Clase_social", "^(clase )?baja$", 2)` %) y media-alta (`r porcentaje_categoria(tabla_clase, "Clase_social", "^(clase )?media[ -]+alta$", 2)` %). Esto evidencia que predominan los estudiantes que se perciben dentro de los estratos medios y medios-bajos, lo que refleja diferencias en las condiciones socioeconómicas de la población universitaria y constituye un aspecto relevante para analizar sus percepciones frente a la violencia basada en género.
 
 ## Actitudes frente a la violencia basada en género
 
@@ -496,7 +509,7 @@ ggplot(
   )
 ```
 
-Los resultados muestran que el 76,79 % de los encuestados seleccionó la categoría 5 respecto a la afirmación «La violencia basada en género es inaceptable», seguido del 9,57 % en la categoría 4. En contraste, las categorías 1, 2 y 3 presentan porcentajes menores. Esto evidencia una marcada concentración de respuestas en los valores superiores de la escala, lo que podría reflejar una actitud de rechazo hacia la violencia basada en género, siempre que estos valores representen un mayor grado de acuerdo con la afirmación.
+Los resultados muestran que el `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 5, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % de los encuestados seleccionó la categoría 5 respecto a la afirmación «La violencia basada en género es inaceptable», seguido del `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 4, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % en la categoría 4. En contraste, las categorías 1, 2 y 3 presentan porcentajes menores. Esto evidencia una marcada concentración de respuestas en los valores superiores de la escala, lo que podría reflejar una actitud de rechazo hacia la violencia basada en género, siempre que estos valores representen un mayor grado de acuerdo con la afirmación.
 
 ## Actitudes frente a la violencia basada en género según el nivel de avance académico
 
@@ -570,5 +583,4 @@ ggplot(
   )
 ```
 
-Los resultados muestran que la categoría 5 predomina en los tres niveles de avance académico, representando aproximadamente el 74 % en el nivel inicial, el 79 % en el intermedio y el 80 % en el final. Se observa un ligero incremento de esta respuesta conforme aumenta el nivel académico, mientras que las demás categorías presentan porcentajes considerablemente menores. Esto evidencia que las actitudes frente a la violencia basada en género son relativamente similares entre los estudiantes, aunque existe una mayor concentración de respuestas en la categoría 5 durante los niveles intermedio y final.
-
+Los resultados muestran que la categoría 5 predomina en los tres niveles de avance académico, representando aproximadamente el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Categoría 5"), "Nivel", "inicial", 0)` % en el nivel inicial, el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Categoría 5"), "Nivel", "intermedio", 0)` % en el intermedio y el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Categoría 5"), "Nivel", "final", 0)` % en el final. Se observa un ligero incremento de esta respuesta conforme aumenta el nivel académico, mientras que las demás categorías presentan porcentajes considerablemente menores. Esto evidencia que las actitudes frente a la violencia basada en género son relativamente similares entre los estudiantes, aunque existe una mayor concentración de respuestas en la categoría 5 durante los niveles intermedio y final.
