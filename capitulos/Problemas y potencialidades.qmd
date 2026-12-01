@@ -1,3 +1,4 @@
+
 # Problemas y potencialidades
 
 ```{r}
@@ -56,7 +57,7 @@ porcentaje_galapagos <- porcentaje_region("Galápagos")
 
 ## Identificación de problemas y potencialidades
 
-A partir del diagnóstico sectorial y territorial realizado a los estudiantes de la Universidad Nacional de Loja, se identifican diferentes problemas y potencialidades relacionados con las actitudes frente a la violencia basada en género. Este análisis permite reconocer aspectos que requieren mayor atención, así como condiciones favorables que pueden contribuir al desarrollo de estrategias de prevención, sensibilización y fortalecimiento de la convivencia universitaria.
+A partir del diagnóstico sectorial y territorial realizado a los estudiantes encuestados de la Universidad Nacional de Loja, se identifican diferentes problemas y potencialidades relacionados con las respuestas declaradas frente a la violencia basada en género. Este análisis permite reconocer aspectos que requieren mayor atención y condiciones que podrían orientar futuras estrategias de prevención y sensibilización, considerando las limitaciones metodológicas de la investigación.
 
 ## Principales problemas identificados
 
@@ -66,9 +67,9 @@ Aunque el `r formato_porcentaje(porcentaje_categoria5)` % de los estudiantes sel
 
 - ***Diferencias en las condiciones socioeconómicas de los estudiantes***
 
-Los resultados muestran que el `r formato_porcentaje(porcentaje_trabajo)` % de los encuestados combina sus estudios con actividades laborales. Esta situación refleja la existencia de responsabilidades económicas que pueden dificultar la participación en actividades universitarias complementarias, incluidos los programas de prevención y sensibilización sobre violencia basada en género.
+Los resultados muestran que el `r formato_porcentaje(porcentaje_trabajo)` % de los encuestados combina sus estudios con actividades laborales. Esta situación debe considerarse al planificar actividades universitarias complementarias, incluidos los programas de prevención y sensibilización sobre violencia basada en género. Sin embargo, la información analizada no permite determinar si las responsabilidades laborales dificultan efectivamente la participación en estos programas.
 
-- ***Desigualdades territoriales en la procedencia estudiantil***
+- ***Diferencias territoriales en la procedencia estudiantil***
 
 El `r formato_porcentaje(porcentaje_urbana)` % de los estudiantes proviene de zonas urbanas, mientras que el `r formato_porcentaje(porcentaje_rural)` % procede de zonas rurales. Esta diferencia evidencia una menor representación de estudiantes rurales en la población encuestada, aunque por sí sola no permite determinar si existen barreras de acceso a la educación superior o mayores niveles de violencia en estos territorios.
 
@@ -92,5 +93,4 @@ Aunque predomina la región Sierra con el `r formato_porcentaje(porcentaje_sierr
 
 - ***Disponibilidad de información para orientar intervenciones***
 
-La encuesta aplicada a `r formato_numero(n_registros)` estudiantes proporciona información sobre características demográficas, académicas, socioeconómicas y territoriales, lo que constituye una base para identificar grupos de interés y diseñar acciones de prevención más ajustadas a las características de la población universitaria.
-
+La encuesta que contiene `r formato_numero(n_registros)` registros proporciona información sobre las características demográficas, académicas, socioeconómicas y territoriales de los estudiantes encuestados. Esta información constituye una referencia inicial para orientar futuras investigaciones y estrategias de sensibilización. Sin embargo, las respuestas analizadas corresponden a actitudes declaradas y no permiten identificar directamente experiencias de violencia, reconocimiento de conductas violentas o comportamientos efectivos. Por tanto, las posibles intervenciones deben considerar las limitaciones del estudio.
