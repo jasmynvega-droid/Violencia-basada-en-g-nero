@@ -1,0 +1,712 @@
+---
+title: "Violencia basada en género"
+subtitle: "Introducción y desarrollo del primer objetivo específico"
+author: "José Ordoñez, Camila Gutiérrez y Marisol Vega"
+date: "2026"
+lang: es
+format:
+  revealjs:
+    theme: [simple, estilos.scss]
+    slide-level: 2
+    slide-number: true
+    transition: fade
+    embed-resources: true
+    width: 1600
+    height: 900
+    margin: 0.06
+    center: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+
+rutas <- c(
+  "figuras",
+  "Diapositivas/figuras",
+  "C:/Users/Leander Gualan/OneDrive/Desktop/Git_hub/Violencia basada en género/Diapositivas/figuras"
+)
+
+figuras <- unique(unlist(lapply(
+  rutas,
+  function(ruta) {
+    list.files(
+      ruta,
+      pattern = "\\.png$",
+      recursive = TRUE,
+      full.names = TRUE
+    )
+  }
+)))
+
+mostrar_figura <- function(nombre) {
+  archivo <- figuras[basename(figuras) == nombre]
+
+  if (length(archivo) == 0) {
+    stop(paste("No se encontró la figura:", nombre))
+  }
+
+  knitr::include_graphics(
+    normalizePath(archivo[1], winslash = "/")
+  )
+}
+```
+
+## Presentación del tema
+
+### Violencia basada en género en el ámbito universitario
+
+La investigación analiza las actitudes declaradas frente a la violencia basada en género y su asociación con el nivel de avance académico de los estudiantes encuestados de la Universidad Nacional de Loja.
+
+Las actitudes declaradas frente a la violencia basada en género y su asociación con el nivel de avance académico de los estudiantes encuestados de la Universidad Nacional de Loja.
+
+## Introducción y contextualización
+
+La violencia basada en género constituye una problemática social vinculada con factores culturales, educativos y sociales.
+
+::::: {.columns}
+
+::: {.column width="50%"}
+
+### Contexto social
+
+- Persistencia de desigualdades y estereotipos de género.
+- Influencia del entorno familiar, social y cultural.
+- Normalización de determinadas conductas violentas.
+- Diferencias en las percepciones y actitudes frente a la violencia.
+- Necesidad de promover la igualdad, el respeto y la prevención.
+
+:::
+
+::: {.column width="50%"}
+
+### Contexto universitario
+
+- Formación académica, personal y social.
+
+- Interacción entre estudiantes de diferentes contextos socioculturales.
+
+- Influencia de las experiencias universitarias en las actitudes.
+
+- Promoción de la igualdad, el respeto y la convivencia.
+
+- Importancia de las estrategias de sensibilización y prevención de la violencia.
+
+:::
+
+:::::
+
+## Planteamiento del problema
+
+A pesar de que la universidad constituye un espacio de formación académica y personal, no se conoce con claridad si el nivel de avance académico está asociado con las actitudes declaradas de los estudiantes frente a la violencia basada en género.
+
+::::: {.columns}
+
+::: {.column width="50%"}
+
+### Problemática
+
+- Persistencia de diferentes percepciones y actitudes frente a la violencia.
+
+- Influencia de factores sociales, culturales y educativos.
+
+- Limitada evidencia sobre la relación entre el avance académico y las actitudes estudiantiles en la UNL.
+
+:::
+
+::: {.column width="50%"}
+
+### Necesidad de investigación
+
+- Caracterizar a los estudiantes encuestados.
+
+- Identificar sus actitudes frente a la violencia basada en género.
+
+- Determinar si existe una asociación estadísticamente significativa entre el nivel de avance académico y las actitudes declaradas.
+
+:::
+
+:::::
+
+## Pregunta de investigación
+
+::: destacado
+¿Existe una asociación estadísticamente significativa entre el nivel de avance académico y las actitudes declaradas frente a la violencia basada en género en los estudiantes encuestados de la Universidad Nacional de Loja?
+:::
+
+## Objetivo general
+
+Analizar la asociación entre el nivel de avance académico y las actitudes declaradas frente a la violencia basada en género en los estudiantes encuestados de la Universidad Nacional de Loja, mediante el análisis descriptivo y la aplicación de pruebas estadísticas, considerando sus características sociodemográficas y académicas.
+
+## Objetivos específicos
+
+### Objetivo específico 1
+
+Caracterizar las condiciones sociodemográficas, académicas, socioeconómicas y territoriales de los estudiantes encuestados de la Universidad Nacional de Loja, así como sus actitudes declaradas frente a la violencia basada en género.
+
+### Objetivo específico 2
+
+Analizar la asociación entre las actitudes declaradas frente a la violencia basada en género y el nivel de avance académico, el sexo y la zona de origen de los estudiantes encuestados, mediante pruebas estadísticas.
+
+## Justificación de la investigación
+
+::::::: {.columns}
+::: {.column width="33%"}
+### Social
+
+- Comprender las percepciones estudiantiles frente a la violencia basada en género.
+
+- Promover la reflexión sobre la igualdad y el respeto.
+:::
+
+::: {.column width="33%"}
+### Institucional
+
+- Generar información sobre las características y percepciones de los estudiantes.
+
+- Orientar futuras actividades de sensibilización y prevención.
+:::
+
+::: {.column width="33%"}
+### Académica
+
+- Aportar evidencia cuantitativa y contextualizada.
+
+- Aplicar herramientas estadísticas.
+
+- Servir como referencia para futuras investigaciones.
+:::
+::::::
+
+## Metodología de la investigación
+
+::::::: {.columns}
+::: {.column width="50%"}
+### Enfoque cuantitativo
+
+Utiliza información numérica y herramientas estadísticas para examinar las características y respuestas de los estudiantes.
+
+### Diseño no experimental
+
+Las variables se analizan tal como se presentan, sin intervenir ni manipularlas.
+:::
+
+::: {.column width="50%"}
+### Corte transversal
+
+La información corresponde a un momento determinado, sin realizar un seguimiento de los estudiantes a lo largo del tiempo.
+
+### Alcance descriptivo y asociativo
+
+Permite caracterizar a la población encuestada y examinar posibles asociaciones entre las variables.
+:::
+:::::
+
+## Fuente de información y tamaño de la muestra
+
+::::::: {.columns}
+::::: {.column width="50%"}
+::: numero
+1.452
+:::
+
+Registros de estudiantes encuestados.
+
+::: numero
+122
+:::
+
+Variables en la base de datos original.
+:::::
+
+::: {.column width="50%"}
+### Fuente de información
+
+Microdatos provenientes de una encuesta aplicada a estudiantes de la Universidad Nacional de Loja.
+
+### Observaciones válidas
+
+- Actitudes frente a la VBG: **1.452**.
+
+- Nivel de avance académico: **1.442**.
+
+- Registros faltantes en nivel académico: **10**.
+:::
+:::::::
+
+## Variables principales de estudio
+
+::::::: {.columns}
+
+::: {.column width="50%"}
+### Variable dependiente
+
+**Actitudes frente a la violencia basada en género**
+
+Código:
+
+`VBG_INACEPT_B1_5`
+
+Mide el grado de acuerdo declarado ante la afirmación:
+
+«La violencia basada en género es inaceptable».
+:::
+
+::: {.column width="50%"}
+### Variable independiente
+
+**Nivel de avance académico**
+
+Código:
+
+`NIVEL_SEMSTRE`
+
+Categorías:
+
+- Inicial.
+- Intermedio.
+- Final.
+
+Permite distinguir las etapas de formación universitaria.
+:::
+:::::
+
+## Variables complementarias
+
+| Variable          | Código            | Descripción                       |
+|-------------------|-------------------|-----------------------------------|
+| Edad              | `EDAD`            | Edad del estudiante.              |
+| Sexo              | `SEXO_13`         | Sexo declarado.                   |
+| Facultad          | `FACULTAD_4`      | Facultad de pertenencia.          |
+| Situación laboral | `TRAB_EST_9`      | Condición de estudio y trabajo.   |
+| Clase social      | `CLASE_SOCIAL_17` | Clase social autopercibida.       |
+| Región de origen  | `REG_ORIG_18`     | Región geográfica de procedencia. |
+| Zona de origen    | `ZONA_ORIG_19`    | Procedencia urbana o rural.       |
+
+::: destacado
+Estas variables permiten contextualizar las características sociodemográficas, académicas, socioeconómicas y territoriales de los estudiantes encuestados.
+:::
+
+## Escala de Likert
+
+**Afirmación:** «La violencia basada en género es inaceptable».
+
+| Código original | Categoría provisional          |
+|:---------------:|--------------------------------|
+|        1        | Totalmente en desacuerdo       |
+|        2        | En desacuerdo                  |
+|        3        | Ni de acuerdo ni en desacuerdo |
+|        4        | De acuerdo                     |
+|        5        | Totalmente de acuerdo          |
+
+# Diagnóstico sectorial
+
+Características sociodemográficas, académicas, socioeconómicas y actitudes declaradas.
+
+## 1. Distribución de los estudiantes según sexo
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-distribucion-sexo-1.png")
+```
+:::
+
+::::: {.column width="35%"}
+::: numero
+64,74 %
+:::
+
+Mujeres.
+
+::: numero
+35,19 %
+:::
+
+Hombres.
+
+La mayor participación femenina constituye un aspecto importante para contextualizar las respuestas obtenidas en la investigación.
+:::::
+:::::::
+
+::: nota
+Fuente: Encuesta estudiantil de la UNL. Figura 4.1.
+:::
+
+## 2. Distribución según edad
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-grupos-edad-1.png")
+```
+:::
+
+::::: {.column width="35%"}
+::: numero
+38,57 %
+:::
+
+Estudiantes de 21 a 23 años.
+
+::: numero
+24,38 %
+:::
+
+Estudiantes de 18 a 20 años.
+
+La población encuestada está conformada principalmente por jóvenes universitarios, aspecto relevante para comprender sus percepciones y actitudes declaradas.
+:::::
+:::::::
+
+::: nota
+Fuente: Encuesta estudiantil de la UNL. Figura 4.2.
+:::
+
+## 3. Distribución según facultad
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-distribucion-facultad-1.png")
+```
+:::
+
+:::: {.column width="35%"}
+::: numero
+36,64 %
+:::
+
+Participación de la FJSA.
+
+Se evidencia una participación desigual entre las facultades.
+
+Esta diferencia debe considerarse al interpretar las percepciones estudiantiles, debido a que algunas áreas académicas tienen mayor presencia dentro del grupo encuestado.
+::::
+::::::
+
+::: nota
+Fuente: Encuesta estudiantil de la UNL. Figura 4.3.
+:::
+
+## 4. Nivel de avance académico
+
+::::: columns
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-nivel-academico-1.png")
+```
+:::
+
+::: {.column width="35%"}
+### Distribución porcentual
+
+- Inicial: **31,62 %**.
+
+- Intermedio: **33,56 %**.
+
+- Final: **34,81 %**.
+
+La distribución relativamente equilibrada facilita la comparación descriptiva de las respuestas entre las distintas etapas de formación universitaria.
+:::
+:::::
+
+::: nota
+Fuente: Encuesta estudiantil de la UNL. Figura 4.4. Observaciones válidas: 1.442.
+:::
+
+## 5. Situación laboral
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-situacion-laboral-1.png")
+```
+:::
+
+::::: {.column width="35%"}
+::: numero
+51,17 %
+:::
+
+Solo estudia.
+
+::: numero
+48,83 %
+:::
+
+Estudia y trabaja.
+
+Una proporción importante de estudiantes combina su formación académica con responsabilidades económicas adicionales.
+:::::
+:::::::
+
+::: nota
+Fuente: Encuesta estudiantil de la UNL. Figura 4.5.
+:::
+
+## 6. Clase social autopercibida
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-clase-social-1.png")
+```
+:::
+
+::::: {.column width="35%"}
+::: numero
+43,53 %
+:::
+
+Clase media.
+
+::: numero
+40,77 %
+:::
+
+Clase media-baja.
+
+La concentración en estos estratos refleja las características socioeconómicas predominantes del grupo encuestado.
+:::::
+:::::::
+
+::: nota
+Fuente: Encuesta estudiantil de la UNL. Figura 4.6.
+:::
+
+## 7. Actitudes frente a la violencia basada en género
+
+**Afirmación:** «La violencia basada en género es inaceptable».
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-actitudes-vbg-1.png")
+```
+:::
+
+::::: {.column width="35%"}
+::: numero
+76,79 %
+:::
+
+Seleccionó la categoría 5.
+
+::: numero
+9,57 %
+:::
+
+Seleccionó la categoría 4.
+
+Bajo la codificación provisional, los resultados sugieren un predominio del rechazo declarado hacia la violencia basada en género.
+:::::
+:::::::
+
+::: nota
+Las etiquetas de respuesta son provisionales y deben confirmarse con el cuestionario original. Las actitudes declaradas no necesariamente representan los comportamientos reales. Figura 4.7.
+:::
+
+## 8. Actitudes frente a la VBG según nivel de avance académico
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-vbg-nivel-1.png")
+```
+:::
+
+::: {.column width="35%"}
+### Categoría 5
+
+- Nivel inicial: aproximadamente **73 %**.
+
+- Nivel intermedio: aproximadamente **78 %**.
+
+- Nivel final: aproximadamente **79 %**.
+
+La categoría 5 predomina en los tres niveles académicos, con una mayor proporción en los niveles intermedio y final.
+:::
+:::::
+
+::: nota
+Las etiquetas son provisionales. Las diferencias observadas son descriptivas y no demuestran que el avance académico produzca cambios en las actitudes. Figura 4.8.
+:::
+
+# Diagnóstico territorial
+
+Distribución geográfica y procedencia de los estudiantes encuestados.
+
+## 9. Distribución según región de origen
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-region-origen-1.png")
+```
+:::
+
+:::: {.column width="35%"}
+::: numero
+74,93 %
+:::
+
+Región Sierra.
+
+- Costa: **14,46 %**.
+- Amazonía: **8,82 %**.
+- Otro país: **1,65 %**.
+- Galápagos: **0,14 %**.
+
+La concentración de estudiantes provenientes de la Sierra puede relacionarse con la ubicación geográfica de la universidad.
+::::
+::::::
+
+::: nota
+Fuente: Encuesta estudiantil de la UNL. Figura 5.1.
+:::
+
+## 10. Distribución según zona de origen
+
+::::::: {.columns}
+::: {.column width="65%"}
+```{r}
+#| out-width: "100%"
+
+mostrar_figura("fig-zona-origen-1.png")
+```
+:::
+
+::::: {.column width="35%"}
+::: numero
+62,67 %
+:::
+
+Zona urbana.
+
+::: numero
+37,33 %
+:::
+
+Zona rural.
+
+La distribución evidencia una mayor participación urbana, aunque también refleja la diversidad territorial de la población encuestada.
+:::::
+:::::::
+
+::: nota
+La distribución no permite determinar por sí sola si existen barreras de acceso a la educación superior para los estudiantes rurales. Figura 5.2.
+:::
+
+# Cierre del primer objetivo específico
+
+Problemas, potencialidades y principales conclusiones.
+
+## 11. Problemas identificados
+
+::::::: {.columns}
+::: {.column width="50%"}
+### Diversidad de respuestas y limitaciones en su interpretación
+
+El **23,21 %** seleccionó las categorías 1, 2, 3 o 4. La falta de confirmación de las etiquetas originales limita la interpretación definitiva de las respuestas.
+
+### Diferencias en las condiciones socioeconómicas
+
+El **48,83 %** combina sus estudios con actividades laborales. Esta situación debe considerarse al planificar actividades de prevención y sensibilización.
+:::
+
+::: {.column width="50%"}
+### Diferencias territoriales
+
+La participación de estudiantes rurales es menor que la de estudiantes urbanos dentro del grupo encuestado.
+
+### Diversidad de contextos sociales y culturales
+
+La procedencia de diferentes regiones plantea el desafío de desarrollar estrategias de prevención adaptadas a las distintas realidades estudiantiles.
+:::
+:::::
+
+::: nota
+Fuente: Capítulo 6. Problemas y potencialidades.
+:::
+
+## 12. Potencialidades identificadas
+
+::::::: {.columns}
+::: {.column width="50%"}
+### Identificación de patrones de respuesta
+
+La concentración del **76,79 %** en la categoría 5 constituye un punto de partida para profundizar en el estudio de las actitudes.
+
+### Participación de diferentes niveles académicos
+
+La presencia de estudiantes de nivel inicial, intermedio y final permite considerar estrategias de sensibilización durante las distintas etapas de formación.
+:::
+
+::: {.column width="50%"}
+### Diversidad territorial
+
+La participación de estudiantes de distintas regiones favorece el intercambio de experiencias y una comprensión más amplia de la problemática.
+
+### Disponibilidad de información
+
+Los **1.452 registros** proporcionan información inicial para orientar futuras investigaciones y estrategias de sensibilización y prevención.
+:::
+:::::
+
+::: nota
+Fuente: Capítulo 6. Problemas y potencialidades.
+:::
+
+## 13. Conclusión del primer objetivo específico
+
+::::::: {.columns}
+::: {.column width="50%"}
+### Caracterización de los estudiantes
+
+- Predomina la participación femenina.
+
+- El principal grupo de edad corresponde a estudiantes de 21 a 23 años.
+
+- Existe una distribución relativamente equilibrada entre los niveles académicos.
+
+- Predominan las clases sociales media y media-baja.
+:::
+
+::: {.column width="50%"}
+### Procedencia y actitudes
+
+- La mayoría de los estudiantes procede de la Sierra y de zonas urbanas.
+
+- Las respuestas frente a la violencia basada en género se concentran en la categoría 5.
+
+- Se identifican condiciones que pueden orientar futuras estrategias de prevención y sensibilización.
+:::
+:::::
+
+::: destacado
+El primer objetivo permitió caracterizar las condiciones y actitudes declaradas de los estudiantes encuestados, reconociendo la diversidad de sus contextos académicos, sociales, económicos y territoriales.
+:::

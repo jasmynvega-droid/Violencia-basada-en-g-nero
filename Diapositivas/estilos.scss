@@ -1,0 +1,48 @@
+
+/* Ajuste de contenido y gráficas */
+
+.reveal .slides section {
+  font-size: 0.85em;
+}
+
+.reveal .columns {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 2%;
+}
+
+.reveal .column {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px;
+}
+
+.reveal .column img {
+  width: 100% !important;
+  max-height: 480px !important;
+  object-fit: contain;
+}
+
+.reveal .numero {
+  font-size: 1.6em;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.reveal p {
+  margin: 8px 0;
+  line-height: 1.25;
+}
+
+.reveal li {
+  margin-bottom: 8px;
+}
+
+.reveal .nota {
+  font-size: 0.65em;
+}
+
+.reveal h2 {
+  margin-bottom: 20px;
+}
