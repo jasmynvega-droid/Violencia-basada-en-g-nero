@@ -90,6 +90,20 @@ variables <- data.frame(
   )
 )
 
+variables <- rbind(
+  variables,
+  data.frame(
+    `Tipo de variable` = c("Complementaria", "Complementaria"),
+    Variable = c("Región de origen", "Zona de origen"),
+    Código = c("REG_ORIG_18", "ZONA_ORIG_19"),
+    Descripción = c(
+      "Región geográfica de procedencia del estudiante.",
+      "Zona urbana o rural de procedencia del estudiante."
+    )
+  )
+)
+
+
 tabla_variables <- knitr::kable(
   variables,
   booktabs = TRUE,

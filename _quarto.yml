@@ -12,6 +12,7 @@ book:
     - name: "Marisol Vega"
       affiliation: "Universidad Nacional de Loja"
   date: "2026"
+  date-format: "YYYY"
 
   chapters:
     - index.qmd
