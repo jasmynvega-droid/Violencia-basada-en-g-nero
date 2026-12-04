@@ -1,3 +1,4 @@
+
 # Introducción
 
 ```{r}
@@ -16,7 +17,7 @@ En el ámbito universitario, esta problemática adquiere especial relevancia deb
 
 En este contexto, resulta importante examinar las actitudes declaradas por los estudiantes encuestados de la Universidad Nacional de Loja frente a la violencia basada en género, considerando sus características sociodemográficas y el nivel de avance académico. Este análisis permite comprender cómo se distribuyen las respuestas dentro del grupo encuestado y evaluar si existen diferencias entre los estudiantes que se encuentran en distintas etapas de su formación universitaria.
 
-Para aproximarse a estas actitudes, la investigación utiliza las respuestas ante la afirmación «La violencia basada en género es inaceptable». Si bien este indicador permite examinar una dimensión específica de las percepciones estudiantiles, no representa la totalidad de las actitudes ni permite conocer directamente los comportamientos de los participantes.
+Para aproximarse a estas actitudes, la investigación utiliza las respuestas ante la afirmación «La violencia basada en género es inaceptable». Si bien este indicador permite examinar una dimensión específica de las percepciones estudiantiles, no representa la totalidad de las actitudes frente a esta problemática. Tampoco permite medir directamente las experiencias de violencia, el reconocimiento de conductas violentas ni los comportamientos efectivos de los participantes.
 
 Por tanto, estudiar esta relación resulta pertinente para identificar patrones en las respuestas declaradas y generar evidencia que contribuya a comprender esta problemática en el entorno universitario, sin asumir que el avance académico constituye por sí mismo un factor determinante de las actitudes estudiantiles.
 
@@ -32,6 +33,16 @@ La investigación considera tanto la significancia estadística como la intensid
 
 Por ello, la presente investigación busca analizar la asociación entre el nivel de avance académico y las actitudes declaradas frente a la violencia basada en género, considerando además las características de la población encuestada. Este análisis permitirá identificar patrones y diferencias dentro del grupo estudiado, aportando evidencia que pueda contribuir a la comprensión de esta problemática y servir como referencia para futuras estrategias de sensibilización y prevención.
 
+## Vacío de investigación y contribución científica
+
+Los antecedentes examinados en la revisión de literatura muestran que las actitudes frente a la violencia basada en género han sido estudiadas considerando factores como los roles de género, la autoestima, las características individuales y las experiencias personales. También se han identificado investigaciones que incorporan el nivel académico dentro del análisis de las percepciones estudiantiles.
+
+Sin embargo, las diferencias entre los instrumentos utilizados, las poblaciones estudiadas y los contextos universitarios limitan la aplicación directa de estos resultados a la realidad de la Universidad Nacional de Loja. En consecuencia, el vacío que aborda esta investigación es de carácter contextual y empírico, al examinar una relación específica dentro de la población estudiantil encuestada.
+
+La contribución científica del estudio consiste en aportar evidencia sobre la asociación entre el nivel de avance académico y las respuestas declaradas ante la afirmación «La violencia basada en género es inaceptable», mediante la comparación de estudiantes de nivel inicial, intermedio y final. A diferencia de los antecedentes que emplean escalas multidimensionales o analizan experiencias de violencia, la presente investigación se concentra en un indicador específico de actitud declarada.
+
+Este aporte no implica que el nivel académico sea una variable que no haya sido estudiada anteriormente. Su relevancia radica en examinar esta relación en un contexto universitario particular, considerando tanto la significancia estadística como la magnitud de las asociaciones observadas. Los resultados deben interpretarse dentro de los límites del indicador empleado y de las características de la muestra disponible.
+
 ## Pregunta de investigación
 
 ¿Existe una asociación estadísticamente significativa entre el nivel de avance académico y las actitudes declaradas frente a la violencia basada en género en los estudiantes encuestados de la Universidad Nacional de Loja?
@@ -42,21 +53,13 @@ Analizar la asociación entre el nivel de avance académico y las actitudes decl
 
 ## Objetivos específicos
 
-- Caracterizar a la población estudiantil encuestada según sus condiciones sociodemográficas, académicas y socioeconómicas.
+- Caracterizar las condiciones sociodemográficas, académicas, socioeconómicas y territoriales de los estudiantes encuestados de la Universidad Nacional de Loja, así como sus actitudes declaradas frente a la violencia basada en género.
 
-- Describir la distribución de las respuestas ante la afirmación «La violencia basada en género es inaceptable» entre los estudiantes encuestados de la Universidad Nacional de Loja.
-
-- Examinar las diferencias en las respuestas frente a la violencia basada en género según los niveles inicial, intermedio y final de avance académico.
-
-- Evaluar la asociación estadística entre el nivel de avance académico y las respuestas frente a la violencia basada en género mediante la prueba chi-cuadrado y el coeficiente V de Cramér.
-
-- Analizar la asociación entre las respuestas frente a la violencia basada en género y características sociodemográficas como el sexo y la zona de origen de los estudiantes.
-
-- Explorar la existencia de una tendencia monotónica entre el nivel de avance académico y los códigos de respuesta mediante el coeficiente de correlación de Spearman, considerando las limitaciones relacionadas con la confirmación de las categorías originales.
+- Analizar la asociación entre las actitudes declaradas frente a la violencia basada en género y el nivel de avance académico, el sexo y la zona de origen de los estudiantes encuestados, mediante pruebas estadísticas.
 
 ## Justificación social e institucional
 
-La presente investigación se justifica por la importancia de comprender las actitudes frente a la violencia basada en género dentro del ámbito universitario, considerando que estas pueden reflejar la influencia de normas sociales, experiencias personales y procesos de formación académica. Analizar las respuestas declaradas permite reconocer diferencias entre los estudiantes y aportar información relevante para la reflexión sobre la prevención de la violencia y la promoción de relaciones basadas en el respeto y la igualdad.
+La presente investigación se justifica por la importancia de comprender las actitudes frente a la violencia basada en género dentro del ámbito universitario, considerando que estas pueden reflejar la influencia de normas sociales, experiencias personales y procesos de formación académica. Analizar las respuestas declaradas permite examinar posibles diferencias entre los estudiantes y aportar información relevante para la reflexión sobre la prevención de la violencia y la promoción de relaciones basadas en el respeto y la igualdad.
 
 Desde una perspectiva social, el estudio contribuye a comprender cómo se manifiestan las percepciones declaradas frente a la violencia basada en género en una población estudiantil con diferentes características sociodemográficas y académicas. Asimismo, permite examinar si el avance en la formación universitaria presenta alguna asociación con estas respuestas, reconociendo que pueden intervenir otros factores que no necesariamente se encuentran determinados por el nivel educativo.
 
@@ -72,12 +75,12 @@ El análisis tiene un alcance descriptivo y asociativo, con un diseño no experi
 
 Cuando las frecuencias esperadas no cumplen los criterios necesarios para utilizar la aproximación habitual del chi-cuadrado, se emplea una simulación de Monte Carlo. Adicionalmente, se incorpora la correlación de Spearman como un análisis exploratorio de la posible tendencia monotónica entre los códigos del nivel académico y los códigos de respuesta.
 
-Es importante señalar que, debido al carácter transversal de la información, los resultados permiten identificar asociaciones estadísticas, pero no establecer relaciones causales ni determinar que el avance académico produce cambios en las actitudes frente a la violencia basada en género.
+Es importante señalar que, debido al carácter transversal de la información, los resultados permiten examinar asociaciones estadísticas, pero no establecer relaciones causales ni determinar que el avance académico produce cambios en las actitudes frente a la violencia basada en género. La comparación entre niveles académicos corresponde a diferentes grupos de estudiantes y no al seguimiento de las mismas personas durante su trayectoria universitaria.
 
-Asimismo, la utilización de un único ítem del cuestionario limita la medición de las diferentes dimensiones de las actitudes frente a esta problemática. Las respuestas corresponden a percepciones declaradas que pueden estar condicionadas por la deseabilidad social y no necesariamente representan los comportamientos reales de los participantes.
+Asimismo, la utilización de un único ítem del cuestionario limita la medición de las diferentes dimensiones de las actitudes frente a esta problemática. Las respuestas corresponden a percepciones declaradas que pueden estar condicionadas por la deseabilidad social y no necesariamente representan los comportamientos reales de los participantes. Por tanto, los resultados no deben interpretarse como medidas directas de victimización, reconocimiento de conductas violentas o acciones efectivas de prevención.
 
 Por otra parte, la información disponible sobre el procedimiento de muestreo no permite garantizar la representatividad de la muestra. En consecuencia, los hallazgos deben interpretarse dentro del grupo de estudiantes encuestados, sin generalizarlos automáticamente a toda la población estudiantil de la Universidad Nacional de Loja ni a otras instituciones de educación superior.
 
 Finalmente, el análisis complementario de Spearman se considera exploratorio hasta confirmar el significado y el orden de las categorías originales del cuestionario.
 
-De esta manera, la investigación busca aportar evidencia sobre las respuestas estudiantiles frente a la violencia basada en género y su relación con determinadas características académicas y sociodemográficas, ofreciendo información que puede contribuir a futuras investigaciones y estrategias institucionales de prevención.
+De esta manera, la investigación busca aportar evidencia contextual sobre las respuestas estudiantiles frente a la violencia basada en género y su relación con determinadas características académicas y sociodemográficas, ofreciendo información que puede contribuir a futuras investigaciones y estrategias institucionales de prevención, dentro de los límites metodológicos señalados.

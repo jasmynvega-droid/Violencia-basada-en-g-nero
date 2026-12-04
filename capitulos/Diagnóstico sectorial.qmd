@@ -436,11 +436,11 @@ Los resultados muestran que la mayoría de los encuestados se identifica con la 
 
 ## Actitudes frente a la violencia basada en género
 
-El análisis utiliza las respuestas declaradas por los estudiantes encuestados ante la afirmación «La violencia basada en género es inaceptable», registrada en la variable VBG_INACEPT_B1_5. Esta variable se mide mediante una escala de Likert de cinco categorías, cuya codificación fue confirmada por el docente: totalmente en desacuerdo, en desacuerdo, ni de acuerdo ni en desacuerdo, de acuerdo y totalmente de acuerdo. Este ítem permite aproximarse a una dimensión específica de las actitudes, pero no mide todas sus dimensiones ni los comportamientos reales y puede estar sujeto a deseabilidad social.
+El análisis utiliza las respuestas declaradas por los estudiantes encuestados ante la afirmación «La violencia basada en género es inaceptable», registrada en la variable VBG_INACEPT_B1_5. Esta variable se mide mediante una escala de Likert de cinco categorías, cuyo uso fue confirmado por el docente. Para las tablas, figuras e interpretaciones de este capítulo se propone provisionalmente la siguiente correspondencia: totalmente en desacuerdo, en desacuerdo, ni de acuerdo ni en desacuerdo, de acuerdo y totalmente de acuerdo. Este ítem permite aproximarse a una dimensión específica de las actitudes, pero no mide todas sus dimensiones ni los comportamientos reales y puede estar sujeto a deseabilidad social.
 
 ```{r}
 #| label: tbl-actitudes-vbg
-#| tbl-cap: "Distribución de las actitudes frente a la violencia basada en género"
+#| tbl-cap: "Distribución de las actitudes frente a la violencia basada en género (etiquetas provisionales)"
 #| echo: false
 #| warning: false
 #| message: false
@@ -482,7 +482,7 @@ knitr::kable(
 
 ```{r}
 #| label: fig-actitudes-vbg
-#| fig-cap: "Distribución porcentual de las actitudes frente a la violencia basada en género"
+#| fig-cap: "Distribución porcentual de las actitudes frente a la violencia basada en género (etiquetas provisionales)"
 #| echo: false
 #| warning: false
 #| message: false
@@ -519,7 +519,7 @@ ggplot(
   )
 ```
 
-Los resultados muestran que el `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 5, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % de los encuestados está totalmente de acuerdo con la afirmación «La violencia basada en género es inaceptable», seguido del `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 4, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % que manifiesta estar de acuerdo. En contraste, las categorías de desacuerdo y la posición neutral presentan porcentajes menores. Estos resultados reflejan que la mayoría de los estudiantes encuestados manifiesta un rechazo hacia la violencia basada en género, aunque las respuestas declaradas no necesariamente representan su comportamiento ante situaciones reales de violencia.
+Bajo la codificación provisional, los resultados muestran que el `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 5, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % de los encuestados está totalmente de acuerdo con la afirmación «La violencia basada en género es inaceptable», seguido del `r porcentaje_texto(100 * sum(as.numeric(base$VBG_INACEPT_B1_5) == 4, na.rm = TRUE) / sum(!is.na(base$VBG_INACEPT_B1_5)))` % que manifiesta estar de acuerdo. En contraste, las categorías de desacuerdo y la posición neutral presentan porcentajes menores. Estos resultados sugerirían que la mayoría de los estudiantes encuestados manifiesta un rechazo hacia la violencia basada en género, aunque las respuestas declaradas no necesariamente representan su comportamiento ante situaciones reales de violencia.
 
 ## Actitudes frente a la violencia basada en género según el nivel de avance académico
 
@@ -565,7 +565,7 @@ tabla_vbg_nivel <- datos_vbg_nivel %>%
 
 ```{r}
 #| label: fig-vbg-nivel
-#| fig-cap: "Actitudes frente a la violencia basada en género según el nivel de avance académico"
+#| fig-cap: "Actitudes frente a la violencia basada en género según el nivel de avance académico (etiquetas provisionales)"
 #| echo: false
 #| warning: false
 #| message: false
@@ -599,4 +599,4 @@ ggplot(
   )
 ```
 
-Los resultados muestran que la categoría totalmente de acuerdo predomina en los tres niveles de avance académico, representando aproximadamente el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "inicial", 0)` % en el nivel inicial, el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "intermedio", 0)` % en el intermedio y el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "final", 0)` % en el final. Se observa una mayor proporción de respuestas de total acuerdo con el rechazo de la violencia basada en género en los niveles intermedio y final respecto al inicial. Estas diferencias son descriptivas y no demuestran cambios individuales ni una asociación estadísticamente significativa. La evaluación estadística se desarrolla en el capítulo de Evidencia empírica.
+Bajo la codificación provisional, los resultados muestran que la categoría totalmente de acuerdo predomina en los tres niveles de avance académico, representando aproximadamente el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "inicial", 0)` % en el nivel inicial, el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "intermedio", 0)` % en el intermedio y el `r porcentaje_categoria(dplyr::filter(tabla_vbg_nivel, Actitud == "Totalmente de acuerdo"), "Nivel", "final", 0)` % en el final. Bajo esta interpretación, se observa una mayor proporción de respuestas de total acuerdo con el rechazo de la violencia basada en género en los niveles intermedio y final respecto al inicial. Estas diferencias son descriptivas y no demuestran cambios individuales ni una asociación estadísticamente significativa. La evaluación estadística se desarrolla en el capítulo de Evidencia empírica.
