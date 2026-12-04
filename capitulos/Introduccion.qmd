@@ -53,17 +53,9 @@ Analizar la asociación entre el nivel de avance académico y las actitudes decl
 
 ## Objetivos específicos
 
-- Caracterizar a la población estudiantil encuestada según sus condiciones sociodemográficas, académicas y socioeconómicas.
+- Caracterizar las condiciones sociodemográficas, académicas, socioeconómicas y territoriales de los estudiantes encuestados de la Universidad Nacional de Loja, así como sus actitudes declaradas frente a la violencia basada en género.
 
-- Describir la distribución de las respuestas ante la afirmación «La violencia basada en género es inaceptable» entre los estudiantes encuestados de la Universidad Nacional de Loja.
-
-- Examinar las diferencias en las respuestas frente a la violencia basada en género según los niveles inicial, intermedio y final de avance académico.
-
-- Evaluar la asociación estadística entre el nivel de avance académico y las respuestas frente a la violencia basada en género mediante la prueba chi-cuadrado y el coeficiente V de Cramér.
-
-- Analizar la asociación entre las respuestas frente a la violencia basada en género y características sociodemográficas como el sexo y la zona de origen de los estudiantes.
-
-- Explorar la existencia de una tendencia monotónica entre el nivel de avance académico y los códigos de respuesta mediante el coeficiente de correlación de Spearman, considerando las limitaciones relacionadas con la confirmación de las categorías originales.
+- Analizar la asociación entre las actitudes declaradas frente a la violencia basada en género y el nivel de avance académico, el sexo y la zona de origen de los estudiantes encuestados, mediante pruebas estadísticas.
 
 ## Justificación social e institucional
 
