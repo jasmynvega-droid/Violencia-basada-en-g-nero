@@ -63,7 +63,7 @@ mostrar_figura <- function(nombre) {
 
 La investigación analiza las actitudes declaradas frente a la violencia basada en género y su asociación con el nivel de avance académico de los estudiantes encuestados de la Universidad Nacional de Loja.
 
-Las actitudes declaradas frente a la violencia basada en género y su asociación con el nivel de avance académico de los estudiantes encuestados de la Universidad Nacional de Loja.
+Su importancia radica en comprender el papel de la formación universitaria en la construcción de actitudes orientadas hacia la igualdad, el respeto y la prevención de la violencia.
 
 ## Introducción y contextualización
 
