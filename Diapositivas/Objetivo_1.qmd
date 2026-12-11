@@ -149,10 +149,6 @@ Analizar la asociación entre el nivel de avance académico y las actitudes decl
 
 Caracterizar las condiciones sociodemográficas, académicas, socioeconómicas y territoriales de los estudiantes encuestados de la Universidad Nacional de Loja, así como sus actitudes declaradas frente a la violencia basada en género.
 
-### Objetivo específico 2
-
-Analizar la asociación entre las actitudes declaradas frente a la violencia basada en género y el nivel de avance académico, el sexo y la zona de origen de los estudiantes encuestados, mediante pruebas estadísticas.
-
 ## Justificación de la investigación
 
 ::::::: {.columns}

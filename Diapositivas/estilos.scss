@@ -1,8 +1,139 @@
+/*-- scss:rules --*/
 
 /* Ajuste de contenido y gráficas */
 
 .reveal .slides section {
   font-size: 0.85em;
+/*-- scss:defaults --*/
+
+$body-bg: #FAF7FC;
+$body-color: #383040;
+$link-color: #8551A5;
+$presentation-heading-color: #51276E;
+$presentation-heading-font: "Arial", sans-serif;
+$font-family-sans-serif: "Arial", sans-serif;
+
+/*-- scss:rules --*/
+
+/* Fondo y bordes */
+.reveal {
+  background-color: #FAF7FC;
+  border-top: 12px solid #603780;
+  border-bottom: 12px solid #603780;
+  box-sizing: border-box;
+}
+
+/* Contenido */
+.reveal .slides section {
+  font-size: 0.85em;
+}
+
+/* Títulos principales */
+.reveal h1 {
+  color: #51276E;
+  font-weight: bold;
+}
+
+.reveal h2 {
+  color: #51276E;
+  font-weight: bold;
+  border-bottom: 3px solid #B797D1;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+/* Subtítulos */
+.reveal h3 {
+  color: #603780;
+  font-weight: bold;
+}
+
+/* Columnas */
+.reveal .columns {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 2%;
+}
+
+.reveal .column {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 15px;
+  background-color: #EEE5F5;
+  border-radius: 12px;
+}
+
+/* Gráficas */
+.reveal .column img {
+  width: 100% !important;
+  max-height: 480px !important;
+  object-fit: contain;
+}
+
+/* Valores destacados */
+.reveal .numero {
+  color: #603780;
+  font-size: 1.6em;
+  font-weight: bold;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+/* Párrafos */
+.reveal p {
+  margin: 8px 0;
+  line-height: 1.25;
+}
+
+/* Viñetas */
+.reveal li {
+  margin-bottom: 8px;
+}
+
+.reveal li::marker {
+  color: #8551A5;
+}
+
+/* Tablas */
+.reveal table {
+  font-size: 0.85em;
+  border-collapse: collapse;
+}
+
+.reveal table th {
+  background-color: #603780;
+  color: white;
+  padding: 10px;
+}
+
+.reveal table td {
+  padding: 8px;
+  border-bottom: 1px solid #B797D1;
+}
+
+.reveal table tr:nth-child(even) {
+  background-color: #EEE5F5;
+}
+
+/* Notas */
+.reveal .nota {
+  font-size: 0.65em;
+  color: #666666;
+}
+
+/* Palabras destacadas */
+.reveal strong {
+  color: #51276E;
+}
+
+/* Número de diapositiva */
+.reveal .slide-number {
+  background-color: #603780;
+  color: white;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
 }
 
 .reveal .columns {
